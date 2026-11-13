@@ -1,0 +1,932 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050816">
+<meta name="description" content="STARS - Student, Technology Enthusiast and Web Developer Portfolio">
+<title>STARS | Digital Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+:root{
+ --bg:#050816;
+ --bg2:#091328;
+ --card:rgba(14,27,51,.78);
+ --text:#edf6ff;
+ --muted:#9aabc5;
+ --blue:#00d4ff;
+ --purple:#a855f7;
+ --green:#64ffb0;
+ --border:rgba(0,212,255,.2);
+ --shadow:0 0 30px rgba(0,212,255,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{
+ background:var(--bg);color:var(--text);
+ font-family:'Poppins',sans-serif;overflow-x:hidden;
+}
+body.light{
+ --bg:#edf4fc;--bg2:#dceafa;
+ --card:rgba(255,255,255,.85);
+ --text:#12213a;--muted:#52627a;
+ --border:rgba(0,130,190,.25);
+ --shadow:0 0 25px rgba(0,100,180,.1);
+}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.container{width:min(1150px,92%);margin:auto}
+section{padding:100px 0;scroll-margin-top:75px;position:relative}
+#particles{position:fixed;inset:0;width:100%;height:100%;z-index:-3;pointer-events:none}
+.background-glow{
+ position:fixed;inset:0;z-index:-4;pointer-events:none;
+ background:
+ radial-gradient(circle at 12% 18%,rgba(0,212,255,.14),transparent 32%),
+ radial-gradient(circle at 85% 70%,rgba(168,85,247,.15),transparent 35%);
+}
+#scrollProgress{
+ position:fixed;top:0;left:0;height:3px;width:0;
+ background:linear-gradient(90deg,var(--blue),var(--purple));
+ z-index:2000;
+}
+.cursor-glow{
+ position:fixed;width:230px;height:230px;border-radius:50%;
+ background:radial-gradient(circle,rgba(0,212,255,.07),transparent 70%);
+ pointer-events:none;transform:translate(-50%,-50%);
+ z-index:-1;
+}
+.glass{
+ background:var(--card);border:1px solid var(--border);
+ border-radius:18px;box-shadow:var(--shadow);
+ backdrop-filter:blur(15px);
+}
+.neon{color:var(--blue);text-shadow:0 0 15px rgba(0,212,255,.5)}
+.btn{
+ border:1px solid var(--blue);padding:12px 20px;border-radius:9px;
+ background:linear-gradient(120deg,var(--blue),#2787ff);
+ color:#03111e;font-weight:700;display:inline-flex;
+ align-items:center;justify-content:center;gap:9px;transition:.3s;
+}
+.btn:hover{transform:translateY(-4px);box-shadow:0 0 22px var(--blue)}
+.btn-outline{background:transparent;color:var(--blue)}
+.btn-outline:hover{background:var(--blue);color:#00111e}
+.icon-btn{
+ background:transparent;border:1px solid var(--border);
+ color:var(--text);width:39px;height:39px;border-radius:9px;
+}
+header{
+ position:fixed;top:3px;left:0;width:100%;z-index:1000;
+ padding:14px 0;background:rgba(4,10,25,.85);
+ border-bottom:1px solid var(--border);backdrop-filter:blur(16px);
+}
+body.light header{background:rgba(240,247,255,.9)}
+.nav{display:flex;align-items:center;justify-content:space-between}
+.logo{font:800 24px 'Orbitron';letter-spacing:2px;color:var(--blue)}
+.nav-links{display:flex;align-items:center;gap:20px}
+.nav-links a{font-size:12px;color:var(--muted);transition:.3s}
+.nav-links a:hover{color:var(--blue)}
+.nav-actions{display:flex;gap:8px;align-items:center}
+.menu-btn{display:none}
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:120px}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:50px}
+.eyebrow{color:var(--blue);font-size:12px;letter-spacing:4px;margin-bottom:18px}
+.hero h1{font:800 clamp(38px,6vw,70px) 'Orbitron';line-height:1.2;margin-bottom:20px}
+.hero h1 span{color:var(--blue);text-shadow:0 0 30px rgba(0,212,255,.5)}
+.hero h2{font-size:clamp(18px,3vw,26px);margin-bottom:17px}
+.hero-text{color:var(--muted);line-height:1.9;max-width:600px;margin-bottom:25px}
+.hero-buttons{display:flex;gap:13px;flex-wrap:wrap}
+.hero-social{display:flex;gap:19px;margin-top:28px}
+.hero-social a{color:var(--muted);font-size:20px;transition:.3s}
+.hero-social a:hover{color:var(--blue);transform:translateY(-5px)}
+.profile-wrap{display:flex;justify-content:center}
+.profile{
+ width:min(340px,75vw);aspect-ratio:1;border-radius:50%;
+ border:2px solid var(--blue);padding:10px;
+ box-shadow:0 0 35px rgba(0,212,255,.35),inset 0 0 30px rgba(0,212,255,.15);
+ animation:float 4s ease-in-out infinite,glow 3s ease-in-out infinite alternate;
+}
+.profile img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+@keyframes float{50%{transform:translateY(-15px)}}
+@keyframes glow{to{box-shadow:0 0 60px rgba(0,212,255,.6)}}
+.section-title{text-align:center;margin-bottom:45px}
+.section-title h2{font:700 clamp(26px,4vw,39px) 'Orbitron';margin-bottom:12px}
+.section-title h2 span{color:var(--blue)}
+.section-title p{color:var(--muted)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.about-card{padding:28px;line-height:1.9;color:var(--muted)}
+.about-card h3{color:var(--text);margin-bottom:14px}
+.info-list{list-style:none}
+.info-list li{margin:10px 0}
+.info-list i{color:var(--blue);width:25px}
+.skills-grid,.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.skill-card,.project-card{padding:25px;transition:.35s;transform-style:preserve-3d}
+.skill-card:hover,.project-card:hover{transform:translateY(-8px) rotateX(2deg);border-color:var(--blue)}
+.skill-icon,.project-icon{font-size:33px;color:var(--blue);margin-bottom:15px}
+.skill-card h3,.project-card h3{margin-bottom:10px}
+.skill-card p,.project-card p{color:var(--muted);font-size:13px;line-height:1.8}
+.progress{height:7px;background:rgba(120,150,180,.2);border-radius:20px;margin-top:15px;overflow:hidden}
+.progress span{
+ display:block;height:100%;width:0;
+ background:linear-gradient(90deg,var(--blue),var(--purple));
+ border-radius:20px;transition:width 1.5s ease;
+}
+.project-card .btn{margin-top:17px;font-size:12px;padding:9px 14px}
+.tools-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.tool-card{padding:24px;transition:.3s}
+.tool-card:hover{border-color:var(--blue);transform:translateY(-4px)}
+.tool-card h3{margin-bottom:12px}
+.tool-card p{font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:12px}
+.tool-card input,.tool-card textarea,.tool-card select{
+ width:100%;padding:12px;margin:7px 0;
+ background:rgba(0,0,0,.2);border:1px solid var(--border);
+ color:var(--text);border-radius:8px;outline:none;
+}
+.tool-card input:focus,.tool-card textarea:focus{border-color:var(--blue)}
+.tool-card select option{background:#10203b;color:white}
+.tool-card textarea{resize:vertical}
+.tool-card .btn{margin-top:8px}
+.output{
+ margin-top:12px;padding:12px;border-radius:8px;
+ background:rgba(0,0,0,.25);color:var(--blue);
+ font:13px 'Fira Code',monospace;min-height:38px;overflow-wrap:anywhere;
+}
+.game-result{color:var(--blue);margin-top:12px;min-height:25px;font-size:13px}
+.terminal{background:#020914;border:1px solid var(--border);border-radius:12px;padding:16px;font-family:'Fira Code',monospace}
+.terminal-output{height:160px;overflow:auto;color:#7df9a5;font-size:12px;line-height:1.8;white-space:pre-wrap}
+.terminal-input-row{display:flex;gap:8px;margin-top:10px}
+.terminal-input-row input{flex:1;background:#071326;color:white;border:1px solid #17435a;padding:10px;border-radius:6px}
+.terminal-input-row button{background:var(--blue);border:0;padding:0 14px;border-radius:6px}
+.chat-box{height:240px;overflow:auto;padding:12px;background:rgba(0,0,0,.2);border-radius:10px;margin-bottom:10px}
+.chat-msg{padding:10px 12px;border-radius:10px;margin:8px 0;max-width:90%;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.bot{background:rgba(0,212,255,.13)}
+.user{background:rgba(168,85,247,.2);margin-left:auto}
+.chat-input-row{display:flex;gap:8px}
+.chat-input-row input{flex:1;min-width:0}
+.tool-actions{display:flex;gap:8px;flex-wrap:wrap}
+#qrBox{margin-top:12px;background:white;padding:12px;display:inline-block;border-radius:8px;min-height:10px}
+.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:15px}
+.memory-card{
+ min-height:65px;border:1px solid var(--border);border-radius:9px;
+ background:rgba(0,212,255,.08);color:var(--blue);
+ font-size:23px;display:grid;place-items:center;transition:.2s;
+}
+.memory-card:hover{border-color:var(--blue)}
+.memory-card.matched{background:rgba(100,255,176,.12);color:var(--green)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.contact-card{padding:25px}
+.contact-card p{color:var(--muted);margin:12px 0}
+.contact-card input,.contact-card textarea{
+ width:100%;padding:12px;margin:8px 0;border-radius:8px;
+ background:transparent;color:var(--text);border:1px solid var(--border);
+}
+.contact-card textarea{min-height:120px;resize:vertical}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.stat-card{text-align:center;padding:25px}
+.stat-card strong{font:700 35px 'Orbitron';color:var(--blue);display:block}
+.stat-card p{color:var(--muted);font-size:13px}
+footer{padding:30px 0;text-align:center;border-top:1px solid var(--border);color:var(--muted)}
+footer span{color:var(--blue)}
+#topBtn{
+ position:fixed;bottom:22px;right:20px;width:44px;height:44px;
+ border-radius:50%;border:0;background:var(--blue);color:#00111e;
+ display:none;z-index:900;font-size:18px;
+}
+.reveal{opacity:0;transform:translateY(35px);transition:.8s}
+.reveal.show{opacity:1;transform:translateY(0)}
+#toast{
+ position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);
+ background:var(--blue);color:#00111e;padding:11px 18px;border-radius:9px;
+ font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:3000;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.badge{display:inline-block;padding:5px 10px;border:1px solid var(--border);border-radius:30px;color:var(--blue);font-size:11px;margin-bottom:12px}
+@media(max-width:900px){
+ .nav-links{display:none;position:absolute;top:68px;left:4%;width:92%;padding:22px;background:var(--card);border:1px solid var(--border);border-radius:14px;flex-direction:column;align-items:flex-start}
+ .nav-links.open{display:flex}
+ .menu-btn{display:block}
+ .hero-grid{grid-template-columns:1fr;text-align:center}
+ .hero-text{margin-left:auto;margin-right:auto}
+ .hero-buttons,.hero-social{justify-content:center}
+ .profile-wrap{grid-row:1}
+ .profile{width:220px}
+ .skills-grid,.project-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+ section{padding:75px 0}
+ .about-grid,.skills-grid,.project-grid,.tools-grid,.contact-grid,.stats-grid{grid-template-columns:1fr}
+ .hero h1{font-size:37px}
+ .logo{font-size:19px}
+ .nav-actions{gap:5px}
+ .memory-grid{grid-template-columns:repeat(4,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+
+<body>
+<div id="scrollProgress"></div>
+<div class="background-glow"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+<canvas id="particles"></canvas>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<header>
+ <div class="container nav">
+  <a href="#home" class="logo">STARS<span>.</span></a>
+  <nav class="nav-links" id="navLinks">
+   <a href="#home">HOME</a><a href="#about">ABOUT</a>
+   <a href="#skills">SKILLS</a><a href="#projects">PROJECTS</a>
+   <a href="#tools">FUN ZONE</a><a href="#contact">CONTACT</a>
+  </nav>
+  <div class="nav-actions">
+   <button class="icon-btn" id="themeBtn" title="Toggle theme"><i class="fas fa-sun"></i></button>
+   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="container hero-grid">
+  <div class="hero-content reveal">
+   <div class="eyebrow">WELCOME TO MY DIGITAL WORLD</div>
+   <h1>HELLO, I'M <span>STARS</span></h1>
+   <h2>I'm a <span class="neon" id="typingRole"></span><span class="neon">|</span></h2>
+   <p class="hero-text">
+    I'm a student and technology enthusiast passionate about web development,
+    programming, creative projects and learning new digital skills.
+    Welcome to my personal portfolio!
+   </p>
+   <div class="hero-buttons">
+    <a href="#projects" class="btn"><i class="fas fa-code"></i> Explore Projects</a>
+    <a href="#contact" class="btn btn-outline"><i class="fas fa-paper-plane"></i> Contact Me</a>
+   </div>
+   <div class="hero-social">
+    <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+    <a href="https://facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+    <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+    <a href="https://youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+   </div>
+  </div>
+  <div class="profile-wrap reveal">
+   <div class="profile">
+    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=700" alt="Technology and computer circuit image">
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="about">
+ <div class="container">
+  <div class="section-title reveal"><h2>ABOUT <span>ME</span></h2><p>Discover my story and interests</p></div>
+  <div class="about-grid">
+   <div class="glass about-card reveal">
+    <h3><i class="fas fa-user-astronaut neon"></i> Who Am I?</h3>
+    <p>I'm a student who loves technology, computers and creative problem-solving. I enjoy learning programming, exploring web design and building useful digital projects. My goal is to keep learning and grow my skills step by step.</p>
+   </div>
+   <div class="glass about-card reveal">
+    <h3><i class="fas fa-id-card neon"></i> Personal Information</h3>
+    <ul class="info-list">
+     <li><i class="fas fa-user"></i> Name: STARS</li>
+     <li><i class="fas fa-graduation-cap"></i> Profession: Student</li>
+     <li><i class="fas fa-map-marker-alt"></i> Location: Bangladesh</li>
+     <li><i class="fas fa-laptop-code"></i> Interests: Technology & Coding</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="stats">
+ <div class="container">
+  <div class="section-title reveal"><h2>MY <span>JOURNEY</span></h2><p>Learning, creating and improving</p></div>
+  <div class="stats-grid">
+   <div class="glass stat-card reveal"><strong class="counter" data-target="10">0</strong><p>Learning Goals</p></div>
+   <div class="glass stat-card reveal"><strong class="counter" data-target="5">0</strong><p>Practice Projects</p></div>
+   <div class="glass stat-card reveal"><strong class="counter" data-target="100">0</strong><p>Percent Curiosity</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="skills">
+ <div class="container">
+  <div class="section-title reveal"><h2>MY <span>SKILLS</span></h2><p>Technologies I'm exploring and practicing</p></div>
+  <div class="skills-grid">
+   <div class="glass skill-card reveal"><div class="skill-icon"><i class="fab fa-html5"></i></div><h3>HTML</h3><p>Building semantic website structures.</p><div class="progress"><span data-width="85%"></span></div></div>
+   <div class="glass skill-card reveal"><div class="skill-icon"><i class="fab fa-css3-alt"></i></div><h3>CSS</h3><p>Responsive layouts and visual design.</p><div class="progress"><span data-width="75%"></span></div></div>
+   <div class="glass skill-card reveal"><div class="skill-icon"><i class="fab fa-js"></i></div><h3>JavaScript</h3><p>Interactive web experiences.</p><div class="progress"><span data-width="55%"></span></div></div>
+   <div class="glass skill-card reveal"><div class="skill-icon"><i class="fab fa-python"></i></div><h3>Python</h3><p>Programming fundamentals and logic.</p><div class="progress"><span data-width="50%"></span></div></div>
+   <div class="glass skill-card reveal"><div class="skill-icon"><i class="fas fa-shield-halved"></i></div><h3>Cybersecurity</h3><p>Online safety and security basics.</p><div class="progress"><span data-width="45%"></span></div></div>
+   <div class="glass skill-card reveal"><div class="skill-icon"><i class="fas fa-terminal"></i></div><h3>Linux</h3><p>Learning command-line fundamentals.</p><div class="progress"><span data-width="40%"></span></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="projects">
+ <div class="container">
+  <div class="section-title reveal"><h2>MY <span>PROJECTS</span></h2><p>A few things I've been building</p></div>
+  <div class="project-grid">
+   <div class="glass project-card reveal"><div class="project-icon"><i class="fas fa-globe"></i></div><h3>Portfolio Website</h3><p>A responsive personal website with animations and interactive features.</p><a href="#home" class="btn">Explore</a></div>
+   <div class="glass project-card reveal"><div class="project-icon"><i class="fas fa-calculator"></i></div><h3>Smart Calculator</h3><p>A simple browser-based calculator for everyday arithmetic.</p><a href="#calculator" class="btn">Try It</a></div>
+   <div class="glass project-card reveal"><div class="project-icon"><i class="fas fa-gamepad"></i></div><h3>Mini Games</h3><p>Small interactive games built with HTML, CSS and JavaScript.</p><a href="#games" class="btn">Play Games</a></div>
+  </div>
+ </div>
+</section>
+
+<section id="tools">
+ <div class="container">
+  <div class="section-title reveal"><h2>INTERACTIVE <span>FUN ZONE</span></h2><p>Explore the tools, games and experiments</p></div>
+  <div class="tools-grid">
+
+   <div class="glass tool-card reveal">
+    <h3><i class="fas fa-key neon"></i> Password Generator</h3>
+    <p>Generate a random password using your preferred length.</p>
+    <input type="number" id="passLength" value="16" min="8" max="64" aria-label="Password length">
+    <div class="tool-actions">
+     <button class="btn" onclick="generatePassword()">Generate</button>
+     <button class="btn btn-outline" onclick="copyText('passOutput')">Copy</button>
+    </div>
+    <div class="output" id="passOutput">Your password will appear here.</div>
+   </div>
+
+   <div class="glass tool-card reveal" id="calculator">
+    <h3><i class="fas fa-calculator neon"></i> Calculator</h3>
+    <p>Perform basic arithmetic calculations.</p>
+    <input type="number" id="num1" placeholder="First number">
+    <select id="calcOperator" aria-label="Operation">
+     <option value="+">Addition (+)</option><option value="-">Subtraction (-)</option>
+     <option value="*">Multiplication (×)</option><option value="/">Division (÷)</option>
+     <option value="%">Remainder (%)</option>
+    </select>
+    <input type="number" id="num2" placeholder="Second number">
+    <button class="btn" onclick="calculate()">Calculate</button>
+    <div class="output" id="calcOutput">Result: 0</div>
+   </div>
+
+   <div class="glass tool-card reveal" id="games">
+    <h3><i class="fas fa-gamepad neon"></i> Number Guessing Game</h3>
+    <p>Guess a secret number between 1 and 50.</p>
+    <input type="number" id="guessInput" min="1" max="50" placeholder="Enter your guess">
+    <div class="tool-actions">
+     <button class="btn" onclick="checkGuess()">Guess</button>
+     <button class="btn btn-outline" onclick="resetGuess()">New Game</button>
+    </div>
+    <div class="game-result" id="guessResult">Let's play!</div>
+   </div>
+
+   <div class="glass tool-card reveal">
+    <h3><i class="fas fa-keyboard neon"></i> Typing Speed Test</h3>
+    <p id="typingText">Technology makes it possible to create amazing things. Keep learning and practicing every day.</p>
+    <textarea id="typingInput" rows="3" placeholder="Start typing the sentence here..." disabled></textarea>
+    <div class="tool-actions">
+     <button class="btn" onclick="startTyping()">Start Test</button>
+     <button class="btn btn-outline" onclick="resetTyping()">Reset</button>
+    </div>
+    <div class="output" id="typingResult">Ready for a 30-second test.</div>
+   </div>
+
+   <div class="glass tool-card reveal">
+    <h3><i class="fas fa-qrcode neon"></i> QR Code Generator</h3>
+    <p>Create a QR code from a website link or text.</p>
+    <input id="qrInput" placeholder="Enter a URL or text">
+    <button class="btn" onclick="makeQR()">Create QR Code</button>
+    <div id="qrBox"></div>
+   </div>
+
+   <div class="glass tool-card reveal">
+    <h3><i class="fas fa-robot neon"></i> STARS Demo Assistant</h3>
+    <p>A simple offline-style chatbot demo. It does not connect to a real AI model.</p>
+    <div class="chat-box" id="chatBox"><div class="chat-msg bot">Hello! I'm STARS Assistant. Ask me about HTML, CSS, JavaScript or Python.</div></div>
+    <div class="chat-input-row">
+     <input id="chatInput" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendChat()">
+     <button class="btn" onclick="sendChat()" aria-label="Send"><i class="fas fa-paper-plane"></i></button>
+    </div>
+   </div>
+
+   <div class="glass tool-card reveal">
+    <h3><i class="fas fa-terminal neon"></i> Learning Terminal</h3>
+    <p>A safe educational simulation. It does not run commands on your computer.</p>
+    <div class="terminal">
+     <div class="terminal-output" id="terminalOutput">STARS LEARNING TERMINAL
+Type help to see available commands.</div>
+     <div class="terminal-input-row">
+      <input id="terminalInput" placeholder="Type help..." onkeydown="if(event.key==='Enter')runTerminal()">
+      <button onclick="runTerminal()">Run</button>
+     </div>
+    </div>
+   </div>
+
+   <div class="glass tool-card reveal">
+    <h3><i class="fas fa-brain neon"></i> Technology Quiz</h3>
+    <p id="quizQuestion">Question 1: What does HTML stand for?</p>
+    <select id="quizAnswer">
+     <option value="">Choose your answer</option>
+     <option value="a">HyperText Markup Language</option>
+     <option value="b">HighText Machine Language</option>
+     <option value="c">Hyper Tool Multi Language</option>
+    </select>
+    <div class="tool-actions">
+     <button class="btn" onclick="checkQuiz()">Check Answer</button>
+     <button class="btn btn-outline" onclick="nextQuiz()">Next</button>
+    </div>
+    <div class="output" id="quizResult">Choose an answer to begin.</div>
+   </div>
+
+   <div class="glass tool-card reveal">
+    <h3><i class="fas fa-list-check neon"></i> To-do List</h3>
+    <p>Add tasks and save them in this browser.</p>
+    <div class="chat-input-row">
+     <input id="todoInput" placeholder="Write a task..." onkeydown="if(event.key==='Enter')addTodo()">
+     <button class="btn" onclick="addTodo()">Add</button>
+    </div>
+    <ul id="todoList" style="list-style:none;margin-top:12px"></ul>
+   </div>
+
+   <div class="glass tool-card reveal">
+    <h3><i class="fas fa-note-sticky neon"></i> Personal Notes</h3>
+    <p>Your notes are saved locally in this browser.</p>
+    <textarea id="notesInput" rows="5" placeholder="Write your ideas here..."></textarea>
+    <div class="tool-actions">
+     <button class="btn" onclick="saveNotes()">Save Notes</button>
+     <button class="btn btn-outline" onclick="clearNotes()">Clear</button>
+    </div>
+    <div class="output" id="notesStatus">Your notes stay on this device.</div>
+   </div>
+
+   <div class="glass tool-card reveal">
+    <h3><i class="fas fa-stopwatch neon"></i> Stopwatch</h3>
+    <p>Use this timer for practice and study sessions.</p>
+    <div id="stopwatchDisplay" style="font:700 35px 'Orbitron';color:var(--blue);text-align:center;padding:20px">00:00.0</div>
+    <div class="tool-actions">
+     <button class="btn" onclick="startStopwatch()">Start</button>
+     <button class="btn btn-outline" onclick="pauseStopwatch()">Pause</button>
+     <button class="btn btn-outline" onclick="resetStopwatch()">Reset</button>
+    </div>
+   </div>
+
+   <div class="glass tool-card reveal">
+    <h3><i class="fas fa-clone neon"></i> Memory Match Game</h3>
+    <p>Find all matching pairs. Try to remember their positions!</p>
+    <div class="tool-actions">
+     <button class="btn" onclick="startMemoryGame()">New Game</button>
+    </div>
+    <div class="memory-grid" id="memoryGrid"></div>
+    <div class="output" id="memoryStatus">Press New Game to play.</div>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="container">
+  <div class="section-title reveal"><h2>CONTACT <span>ME</span></h2><p>Let's connect and share ideas</p></div>
+  <div class="contact-grid">
+   <div class="glass contact-card reveal">
+    <h3>Let's Connect</h3>
+    <p><i class="fas fa-envelope neon"></i> Email: yourname@example.com</p>
+    <p><i class="fas fa-map-marker-alt neon"></i> Bangladesh</p>
+    <p><i class="fas fa-laptop-code neon"></i> Student & Technology Enthusiast</p>
+    <p>Have a question, suggestion or project idea? Send me a message.</p>
+   </div>
+   <form class="glass contact-card reveal" id="contactForm">
+    <h3>Send a Message</h3>
+    <input type="text" id="contactName" placeholder="Your name" required>
+    <input type="email" id="contactEmail" placeholder="Your email" required>
+    <textarea id="contactMessage" placeholder="Your message..." required></textarea>
+    <button class="btn" type="submit">Send Message <i class="fas fa-paper-plane"></i></button>
+    <p id="contactStatus" aria-live="polite"></p>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container">
+  <p>© <span id="year"></span> <span>STARS</span> | Built with passion and code.</p>
+  <p style="font-size:12px;margin-top:8px">Keep Learning • Keep Building • Stay Curious</p>
+ </div>
+</footer>
+
+<button id="topBtn" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+
+<script>
+// Utility: small notification
+function toast(message){
+ const el=document.getElementById("toast");
+ el.textContent=message;
+ el.classList.add("show");
+ clearTimeout(toast.timer);
+ toast.timer=setTimeout(()=>el.classList.remove("show"),2200);
+}
+
+// Navigation
+const navLinks=document.getElementById("navLinks");
+document.getElementById("menuBtn").addEventListener("click",()=>navLinks.classList.toggle("open"));
+document.querySelectorAll(".nav-links a").forEach(a=>a.addEventListener("click",()=>navLinks.classList.remove("open")));
+
+// Theme
+const savedTheme=localStorage.getItem("stars-theme");
+if(savedTheme==="light")document.body.classList.add("light");
+function updateThemeIcon(){
+ document.getElementById("themeBtn").innerHTML=document.body.classList.contains("light")
+ ?'<i class="fas fa-moon"></i>':'<i class="fas fa-sun"></i>';
+}
+updateThemeIcon();
+document.getElementById("themeBtn").addEventListener("click",()=>{
+ document.body.classList.toggle("light");
+ localStorage.setItem("stars-theme",document.body.classList.contains("light")?"light":"dark");
+ updateThemeIcon();
+});
+
+// Typing effect
+const roles=["Student","Web Developer","Tech Enthusiast","Future Programmer","Creative Learner"];
+let roleIndex=0,charIndex=0,deleting=false;
+function typeRole(){
+ const el=document.getElementById("typingRole");
+ const word=roles[roleIndex];
+ el.textContent=word.substring(0,charIndex);
+ if(!deleting&&charIndex<word.length)charIndex++;
+ else if(deleting&&charIndex>0)charIndex--;
+ else if(!deleting){deleting=true;setTimeout(typeRole,1000);return}
+ else{deleting=false;roleIndex=(roleIndex+1)%roles.length}
+ setTimeout(typeRole,deleting?50:100);
+}
+typeRole();
+
+// Reveal on scroll
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("show");
+   entry.target.querySelectorAll(".progress span").forEach(bar=>bar.style.width=bar.dataset.width);
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+// Scroll progress and top button
+window.addEventListener("scroll",()=>{
+ const scrollable=document.documentElement.scrollHeight-window.innerHeight;
+ document.getElementById("scrollProgress").style.width=(scrollable>0?(window.scrollY/scrollable)*100:0)+"%";
+ document.getElementById("topBtn").style.display=window.scrollY>350?"block":"none";
+});
+
+// Cursor glow
+const cursorGlow=document.getElementById("cursorGlow");
+window.addEventListener("pointermove",e=>{
+ cursorGlow.style.left=e.clientX+"px";
+ cursorGlow.style.top=e.clientY+"px";
+});
+
+// Animated counters
+const counterObserver=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   const el=entry.target,target=Number(el.dataset.target);
+   let current=0;
+   const step=Math.max(1,Math.ceil(target/50));
+   const timer=setInterval(()=>{
+    current=Math.min(target,current+step);
+    el.textContent=current+(target===100?"%":"+");
+    if(current>=target)clearInterval(timer);
+   },25);
+   counterObserver.unobserve(el);
+  }
+ });
+},{threshold:.6});
+document.querySelectorAll(".counter").forEach(el=>counterObserver.observe(el));
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+// Copy helper
+async function copyText(id){
+ const text=document.getElementById(id).textContent;
+ if(!text||text.includes("appear here"))return toast("Nothing to copy yet.");
+ try{await navigator.clipboard.writeText(text);toast("Copied to clipboard!")}
+ catch(e){toast("Clipboard access is unavailable in this browser.")}
+}
+
+// Password generator
+function generatePassword(){
+ const length=Math.max(8,Math.min(64,Number(document.getElementById("passLength").value)||16));
+ const chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*";
+ const random=new Uint32Array(length);
+ crypto.getRandomValues(random);
+ let password="";
+ for(let i=0;i<length;i++)password+=chars[random[i]%chars.length];
+ document.getElementById("passOutput").textContent=password;
+}
+
+// Calculator
+function calculate(){
+ const first=document.getElementById("num1").value;
+ const second=document.getElementById("num2").value;
+ const a=Number(first),b=Number(second);
+ const op=document.getElementById("calcOperator").value;
+ if(first===""||second==="")return document.getElementById("calcOutput").textContent="Enter both numbers.";
+ let result;
+ if(op==="+")result=a+b;
+ if(op==="-")result=a-b;
+ if(op==="*")result=a*b;
+ if(op==="/")result=b===0?"Cannot divide by zero":a/b;
+ if(op==="%")result=b===0?"Cannot divide by zero":a%b;
+ document.getElementById("calcOutput").textContent="Result: "+result;
+}
+
+// Number guessing game
+let secretNumber=Math.floor(Math.random()*50)+1;
+let guessAttempts=0;
+function checkGuess(){
+ const value=Number(document.getElementById("guessInput").value);
+ const output=document.getElementById("guessResult");
+ if(!value||value<1||value>50){output.textContent="Enter a number between 1 and 50.";return}
+ guessAttempts++;
+ if(value===secretNumber)output.textContent=`Correct! You won in ${guessAttempts} attempts.`;
+ else if(value<secretNumber)output.textContent="Try a higher number!";
+ else output.textContent="Try a lower number!";
+}
+function resetGuess(){
+ secretNumber=Math.floor(Math.random()*50)+1;
+ guessAttempts=0;
+ document.getElementById("guessInput").value="";
+ document.getElementById("guessResult").textContent="A new number is ready. Good luck!";
+}
+
+// Typing speed test
+const typingSample=document.getElementById("typingText").textContent.trim();
+let typingTime=30,typingInterval=null,typingActive=false;
+function startTyping(){
+ clearInterval(typingInterval);
+ typingTime=30;typingActive=true;
+ const input=document.getElementById("typingInput");
+ input.disabled=false;input.value="";input.focus();
+ document.getElementById("typingResult").textContent="Time: 30 seconds | WPM: 0";
+ typingInterval=setInterval(()=>{
+  typingTime--;
+  updateTypingStats();
+  if(typingTime<=0){
+   clearInterval(typingInterval);typingActive=false;input.disabled=true;
+   document.getElementById("typingResult").textContent+=" | Time is up!";
+  }
+ },1000);
+}
+function updateTypingStats(){
+ const typed=document.getElementById("typingInput").value.trim();
+ const words=typed?typed.split(/\s+/).length:0;
+ const elapsed=Math.max(1,30-typingTime);
+ const wpm=Math.round(words/(elapsed/60));
+ document.getElementById("typingResult").textContent=`Time: ${typingTime}s | Words: ${words} | WPM: ${wpm}`;
+}
+document.getElementById("typingInput").addEventListener("input",()=>{
+ if(typingActive)updateTypingStats();
+});
+function resetTyping(){
+ clearInterval(typingInterval);typingActive=false;typingTime=30;
+ const input=document.getElementById("typingInput");
+ input.value="";input.disabled=true;
+ document.getElementById("typingResult").textContent="Ready for a 30-second test.";
+}
+
+// QR generator
+function makeQR(){
+ const value=document.getElementById("qrInput").value.trim();
+ const box=document.getElementById("qrBox");
+ box.innerHTML="";
+ if(!value){box.textContent="Enter some text or a URL first.";return}
+ if(!window.QRCode){box.textContent="QR library did not load. Check your internet connection.";return}
+ new QRCode(box,{text:value,width:150,height:150,colorDark:"#071326",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H});
+}
+
+// Demo chatbot
+function addChatMessage(message,type){
+ const box=document.getElementById("chatBox");
+ const div=document.createElement("div");
+ div.className="chat-msg "+type;
+ div.textContent=message;
+ box.appendChild(div);box.scrollTop=box.scrollHeight;
+}
+function sendChat(){
+ const input=document.getElementById("chatInput");
+ const message=input.value.trim();
+ if(!message)return;
+ addChatMessage(message,"user");input.value="";
+ const q=message.toLowerCase();
+ let answer="I'm a simple demo assistant. Try asking about HTML, CSS, JavaScript, Python or cybersecurity.";
+ if(q.includes("hello")||q.includes("hi"))answer="Hello! Welcome to STARS Portfolio. What would you like to learn today?";
+ else if(q.includes("html"))answer="HTML stands for HyperText Markup Language. It provides the structure of web pages.";
+ else if(q.includes("css"))answer="CSS styles web pages with colors, layouts, spacing, animations and responsive design.";
+ else if(q.includes("javascript"))answer="JavaScript adds interactivity and dynamic behavior to websites.";
+ else if(q.includes("python"))answer="Python is a beginner-friendly programming language used in many areas of software development.";
+ else if(q.includes("cyber"))answer="Cybersecurity is about protecting devices, accounts, networks and information. Start with privacy and safe online habits.";
+ else if(q.includes("your name"))answer="I'm STARS Assistant, a small demo chatbot on this portfolio.";
+ else if(q.includes("thank"))answer="You're welcome! Keep learning and building.";
+ setTimeout(()=>addChatMessage(answer,"bot"),300);
+}
+
+// Simulated terminal only: no real system commands are executed.
+function runTerminal(){
+ const input=document.getElementById("terminalInput");
+ const output=document.getElementById("terminalOutput");
+ const command=input.value.trim().toLowerCase();
+ if(!command)return;
+ const commands={
+  help:"Available commands:\nhelp - show this help\nabout - about this demo\nwhoami - show demo user\npwd - show sample directory\nls - list sample files\nclear - clear screen\nhello - greeting",
+  about:"STARS Learning Terminal. A safe command-line simulation for beginners.",
+  whoami:"student@stars-learning",
+  pwd:"/home/student/learning",
+  ls:"index.html   style.css   script.js   projects/",
+  hello:"Hello, learner! Keep practicing."
+ };
+ if(command==="clear"){output.textContent="Terminal cleared.";input.value="";return}
+ output.textContent+="\n\nstudent@stars:~$ "+command+"\n"+(commands[command]||"Command not found in this educational demo. Type help.");
+ output.scrollTop=output.scrollHeight;input.value="";
+}
+
+// Quiz
+const quizQuestions=[
+ {question:"Question 1: What does HTML stand for?",options:["HyperText Markup Language","HighText Machine Language","Hyper Tool Multi Language"],correct:0,explain:"HTML stands for HyperText Markup Language."},
+ {question:"Question 2: Which language styles web pages?",options:["Python","CSS","SQL"],correct:1,explain:"CSS controls the appearance and layout of web pages."},
+ {question:"Question 3: Which one is a programming language?",options:["JavaScript","JPEG","HTTP"],correct:0,explain:"JavaScript is a programming language used on the web."},
+ {question:"Question 4: What does CPU stand for?",options:["Central Processing Unit","Computer Personal Utility","Central Program Upload"],correct:0,explain:"CPU stands for Central Processing Unit."},
+ {question:"Question 5: Which symbol starts a CSS class selector?",options:["#",".","@"],correct:1,explain:"A dot (.) selects a CSS class."}
+];
+let quizIndex=0;
+function renderQuiz(){
+ const q=quizQuestions[quizIndex];
+ document.getElementById("quizQuestion").textContent=q.question;
+ document.getElementById("quizAnswer").innerHTML='<option value="">Choose your answer</option>'+q.options.map((x,i)=>`<option value="${i}">${x}</option>`).join("");
+ document.getElementById("quizResult").textContent=`Question ${quizIndex+1} of ${quizQuestions.length}`;
+}
+function checkQuiz(){
+ const value=document.getElementById("quizAnswer").value;
+ const result=document.getElementById("quizResult");
+ if(value==="")return result.textContent="Please choose an answer.";
+ const q=quizQuestions[quizIndex];
+ result.textContent=Number(value)===q.correct?"Correct! "+q.explain:"Not quite. "+q.explain;
+}
+function nextQuiz(){quizIndex=(quizIndex+1)%quizQuestions.length;renderQuiz()}
+renderQuiz();
+
+// To-do list with local storage
+let todos=[];
+try{todos=JSON.parse(localStorage.getItem("stars-todos")||"[]");if(!Array.isArray(todos))todos=[]}catch(e){todos=[]}
+function saveTodos(){localStorage.setItem("stars-todos",JSON.stringify(todos))}
+function renderTodos(){
+ const list=document.getElementById("todoList");list.innerHTML="";
+ todos.forEach((todo,index)=>{
+  const li=document.createElement("li");
+  li.style.cssText="display:flex;align-items:center;gap:8px;padding:9px 3px;border-bottom:1px solid var(--border);font-size:13px";
+  const check=document.createElement("input");check.type="checkbox";check.checked=todo.done;check.style.width="auto";
+  check.addEventListener("change",()=>{todos[index].done=check.checked;saveTodos();renderTodos()});
+  const label=document.createElement("span");label.textContent=todo.text;label.style.flex="1";
+  if(todo.done)label.style.textDecoration="line-through";
+  const remove=document.createElement("button");remove.textContent="×";remove.className="icon-btn";remove.style.width="30px";remove.style.height="30px";
+  remove.addEventListener("click",()=>{todos.splice(index,1);saveTodos();renderTodos()});
+  li.append(check,label,remove);list.appendChild(li);
+ });
+}
+function addTodo(){
+ const input=document.getElementById("todoInput");
+ const text=input.value.trim();if(!text)return;
+ todos.push({text,done:false});saveTodos();renderTodos();input.value="";
+}
+renderTodos();
+
+// Notes with local storage
+document.getElementById("notesInput").value=localStorage.getItem("stars-notes")||"";
+function saveNotes(){
+ localStorage.setItem("stars-notes",document.getElementById("notesInput").value);
+ document.getElementById("notesStatus").textContent="Notes saved in this browser!";
+}
+function clearNotes(){
+ document.getElementById("notesInput").value="";
+ localStorage.removeItem("stars-notes");
+ document.getElementById("notesStatus").textContent="Notes cleared.";
+}
+
+// Stopwatch
+let stopwatchStart=0,stopwatchElapsed=0,stopwatchInterval=null;
+function updateStopwatch(){
+ const ms=stopwatchElapsed+(stopwatchStart?Date.now()-stopwatchStart:0);
+ const total=Math.floor(ms/1000);
+ const minutes=String(Math.floor(total/60)).padStart(2,"0");
+ const seconds=String(total%60).padStart(2,"0");
+ const tenths=Math.floor((ms%1000)/100);
+ document.getElementById("stopwatchDisplay").textContent=`${minutes}:${seconds}.${tenths}`;
+}
+function startStopwatch(){
+ if(stopwatchInterval)return;
+ stopwatchStart=Date.now();
+ stopwatchInterval=setInterval(updateStopwatch,100);
+}
+function pauseStopwatch(){
+ if(!stopwatchInterval)return;
+ stopwatchElapsed+=Date.now()-stopwatchStart;
+ stopwatchStart=0;clearInterval(stopwatchInterval);stopwatchInterval=null;updateStopwatch();
+}
+function resetStopwatch(){
+ clearInterval(stopwatchInterval);stopwatchInterval=null;
+ stopwatchStart=0;stopwatchElapsed=0;updateStopwatch();
+}
+
+// Memory game
+const memorySymbols=["🚀","💻","🎮","🌟","🔐","🤖","⚡","🌍"];
+let memoryDeck=[],memoryOpen=[],memoryMatches=0,memoryLocked=false;
+function startMemoryGame(){
+ memoryDeck=[...memorySymbols,...memorySymbols].sort(()=>Math.random()-.5);
+ memoryOpen=[];memoryMatches=0;memoryLocked=false;
+ document.getElementById("memoryStatus").textContent="Find all 8 matching pairs!";
+ const grid=document.getElementById("memoryGrid");grid.innerHTML="";
+ memoryDeck.forEach((symbol,index)=>{
+  const button=document.createElement("button");
+  button.className="memory-card";button.textContent="?";
+  button.setAttribute("aria-label","Hidden memory card");
+  button.addEventListener("click",()=>flipMemoryCard(button,index,symbol));
+  grid.appendChild(button);
+ });
+}
+function flipMemoryCard(button,index,symbol){
+ if(memoryLocked||button.classList.contains("matched")||memoryOpen.some(x=>x.index===index))return;
+ button.textContent=symbol;memoryOpen.push({button,index,symbol});
+ if(memoryOpen.length===2){
+  memoryLocked=true;
+  const [a,b]=memoryOpen;
+  if(a.symbol===b.symbol){
+   a.button.classList.add("matched");b.button.classList.add("matched");
+   memoryMatches++;memoryOpen=[];memoryLocked=false;
+   document.getElementById("memoryStatus").textContent=`Matches: ${memoryMatches}/8`;
+   if(memoryMatches===8)document.getElementById("memoryStatus").textContent="Amazing! You found every pair!";
+  }else{
+   setTimeout(()=>{a.button.textContent="?";b.button.textContent="?";memoryOpen=[];memoryLocked=false},750);
+  }
+ }
+}
+startMemoryGame();
+
+// Contact form opens the user's email application
+document.getElementById("contactForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const name=document.getElementById("contactName").value.trim();
+ const email=document.getElementById("contactEmail").value.trim();
+ const message=document.getElementById("contactMessage").value.trim();
+ const destination="yourname@example.com"; // Replace with your email
+ if(destination==="yourname@example.com"){
+  document.getElementById("contactStatus").textContent="Please replace the example email address in the website code first.";
+  return;
+ }
+ const subject=encodeURIComponent("Portfolio message from "+name);
+ const body=encodeURIComponent("Name: "+name+"\nEmail: "+email+"\n\n"+message);
+ document.getElementById("contactStatus").textContent="Opening your email application...";
+ window.location.href=`mailto:${destination}?subject=${subject}&body=${body}`;
+});
+
+// Animated particles background
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+let particles=[];
+function resizeCanvas(){
+ const dpr=Math.min(window.devicePixelRatio||1,2);
+ canvas.width=window.innerWidth*dpr;
+ canvas.height=window.innerHeight*dpr;
+ canvas.style.width=window.innerWidth+"px";
+ canvas.style.height=window.innerHeight+"px";
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ particles=Array.from({length:Math.min(75,Math.floor(window.innerWidth/15))},()=>({
+  x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,
+  vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45,r:Math.random()*1.7+.5
+ }));
+}
+function animateParticles(){
+ ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+ for(let i=0;i<particles.length;i++){
+  const p=particles[i];p.x+=p.vx;p.y+=p.vy;
+  if(p.x<0||p.x>window.innerWidth)p.vx*=-1;
+  if(p.y<0||p.y>window.innerHeight)p.vy*=-1;
+  ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+  ctx.fillStyle="rgba(0,212,255,.65)";ctx.fill();
+  for(let j=i+1;j<particles.length;j++){
+   const q=particles[j],dx=p.x-q.x,dy=p.y-q.y,dist=Math.sqrt(dx*dx+dy*dy);
+   if(dist<105){
+    ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);
+    ctx.strokeStyle=`rgba(0,212,255,${.12*(1-dist/105)})`;ctx.stroke();
+   }
+  }
+ }
+ requestAnimationFrame(animateParticles);
+}
+window.addEventListener("resize",resizeCanvas);
+resizeCanvas();animateParticles();
+</script>
+</body>
+</html>
