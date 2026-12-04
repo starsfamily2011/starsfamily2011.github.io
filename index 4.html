@@ -1,0 +1,3420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050816">
+<meta name="description" content="STARS - Student, Technology Enthusiast and Web Developer Portfolio">
+<title>STARS | Digital Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<style>
+:root{
+ --bg:#050816;
+ --bg2:#091328;
+ --card:rgba(14,27,51,.78);
+ --text:#edf6ff;
+ --muted:#9aabc5;
+ --blue:#00d4ff;
+ --pink:#ff4ecd;
+ --purple:#a855f7;
+ --green:#64ffb0;
+ --border:rgba(0,212,255,.22);
+ --shadow:0 0 30px rgba(0,212,255,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{
+ background:var(--bg);color:var(--text);
+ font-family:'Poppins',sans-serif;overflow-x:hidden;
+}
+body.light{
+ --bg:#edf4fc;--bg2:#dceafa;
+ --card:rgba(255,255,255,.86);
+ --text:#12213a;--muted:#52627a;
+ --border:rgba(0,130,190,.25);
+ --shadow:0 0 25px rgba(0,100,180,.1);
+}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.container{width:min(1150px,92%);margin:auto}
+section{padding:100px 0;scroll-margin-top:75px;position:relative}
+
+/* Enhanced Background Animation */
+#particles{position:fixed;inset:0;width:100%;height:100%;z-index:-3;pointer-events:none}
+#matrixRain{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none;display:none;opacity:.55}
+body.matrix-active #matrixRain{display:block}
+body.matrix-active{--blue:#00ff88;--border:rgba(0,255,136,.28)}
+.background-glow{
+ position:fixed;inset:0;z-index:-4;pointer-events:none;overflow:hidden;
+ background:
+  radial-gradient(circle at 14% 20%,rgba(0,212,255,.16),transparent 36%),
+  radial-gradient(circle at 86% 74%,rgba(255,78,205,.14),transparent 38%),
+  radial-gradient(circle at 50% 50%,rgba(168,85,247,.09),transparent 48%);
+}
+.ambient-orb{
+ position:fixed;border-radius:50%;filter:blur(75px);pointer-events:none;z-index:-4;
+ animation:orbDrift 12s ease-in-out infinite alternate;
+}
+.orb-cyan{
+ width:340px;height:340px;bottom:-90px;left:-70px;
+ background:rgba(0,212,255,.24);
+}
+.orb-pink{
+ width:360px;height:360px;bottom:-100px;right:-70px;
+ background:rgba(255,78,205,.22);
+ animation-delay:-5s;
+}
+@keyframes orbDrift{
+ 0%{transform:translate(0,0) scale(1)}
+ 100%{transform:translate(35px,-25px) scale(1.15)}
+}
+
+/* Single Hacking Robot Entering From One Side When Matrix Mode Is ON */
+#hackingRobot{
+ position:fixed;
+ z-index:2200;
+ width:78px;height:92px;
+ border-radius:20px;
+ background:linear-gradient(155deg,rgba(6,24,38,.94),rgba(12,38,48,.92));
+ border:1.5px solid #00ff88;
+ box-shadow:0 0 24px rgba(0,255,136,.45),inset 0 0 14px rgba(0,255,136,.2);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+ pointer-events:none;
+ opacity:0;
+ transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .4s ease;
+}
+#hackingRobot.from-left{
+ top:38%;left:14px;
+ transform:translateX(-140px);
+}
+#hackingRobot.from-left.active{
+ opacity:1;
+ transform:translateX(0);
+}
+#hackingRobot.from-right{
+ top:38%;right:14px;
+ transform:translateX(140px);
+}
+#hackingRobot.from-right.active{
+ opacity:1;
+ transform:translateX(0);
+}
+#hackingRobot.from-bottom{
+ bottom:78px;left:22px;
+ transform:translateY(140px);
+}
+#hackingRobot.from-bottom.active{
+ opacity:1;
+ transform:translateY(0);
+}
+.robo-antenna{
+ width:2px;height:10px;background:#00ff88;position:relative;margin-bottom:-2px;
+}
+.robo-antenna::after{
+ content:"";position:absolute;top:-5px;left:-3px;width:8px;height:8px;
+ border-radius:50%;background:#00ff88;box-shadow:0 0 10px #00ff88;
+}
+.robo-head{
+ width:44px;height:34px;border-radius:10px;
+ background:#04121c;border:1.5px solid #00ff88;
+ display:flex;align-items:center;justify-content:space-around;padding:0 7px;
+}
+.robo-eye{
+ width:8px;height:8px;border-radius:50%;
+ background:#00ff88;box-shadow:0 0 8px #00ff88;
+ animation:roboBlink 2.8s infinite;
+}
+@keyframes roboBlink{
+ 0%,92%,100%{transform:scaleY(1)}
+ 96%{transform:scaleY(.15)}
+}
+.robo-tag{
+ font:700 9px 'Fira Code',monospace;
+ color:#64ffb0;letter-spacing:.6px;
+}
+
+#scrollProgress{
+ position:fixed;top:0;left:0;height:3px;width:0;
+ background:linear-gradient(90deg,var(--blue),var(--pink),var(--purple));
+ z-index:2500;
+}
+.cursor-glow{
+ position:fixed;width:230px;height:230px;border-radius:50%;
+ background:radial-gradient(circle,rgba(0,212,255,.08),transparent 70%);
+ pointer-events:none;transform:translate(-50%,-50%);
+ z-index:-1;
+}
+@media (hover:none){.cursor-glow{display:none}}
+
+/* Top 5-Second Welcome Banner */
+#welcomeBanner{
+ position:fixed;top:-90px;left:50%;transform:translateX(-50%);
+ z-index:4500;padding:12px 26px;border-radius:999px;
+ background:linear-gradient(120deg,rgba(9,19,40,.95),rgba(24,14,46,.95));
+ border:1px solid rgba(0,212,255,.55);
+ box-shadow:0 8px 30px rgba(0,212,255,.25),0 0 25px rgba(255,78,205,.2);
+ color:#fff;font-weight:600;font-size:14px;
+ display:flex;align-items:center;gap:10px;
+ transition:top .45s cubic-bezier(.22,1,.36,1),opacity .4s ease;
+ opacity:0;pointer-events:none;white-space:nowrap;
+}
+#welcomeBanner.show{top:18px;opacity:1}
+#welcomeBanner i{color:var(--green)}
+
+/* Falling Celebration Layer */
+#celebrationLayer{
+ position:fixed;inset:0;pointer-events:none;z-index:4200;overflow:hidden;
+}
+.falling-item{
+ position:absolute;top:-40px;font-weight:700;user-select:none;
+ animation:fallCongratulate linear forwards;
+ text-shadow:0 0 12px rgba(0,212,255,.45);
+}
+@keyframes fallCongratulate{
+ 0%{transform:translateY(-40px) rotate(0deg) scale(.9);opacity:0}
+ 12%{opacity:1}
+ 88%{opacity:1}
+ 100%{transform:translateY(108vh) rotate(360deg) scale(1.05);opacity:0}
+}
+
+/* Entry / Username Gate Screen */
+#entryGate{
+ position:fixed;inset:0;z-index:3000;
+ background:radial-gradient(circle at 50% 35%,rgba(0,212,255,.12),transparent 45%),
+            radial-gradient(circle at 50% 85%,rgba(255,78,205,.16),transparent 52%),
+            var(--bg);
+ display:flex;align-items:center;justify-content:center;padding:20px;
+ transition:opacity .5s ease,visibility .5s ease;
+}
+#entryGate.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.gate-bottom-lights{
+ position:absolute;bottom:0;left:0;width:100%;height:170px;pointer-events:none;
+ background:
+  radial-gradient(ellipse at 25% 100%,rgba(0,212,255,.35),transparent 65%),
+  radial-gradient(ellipse at 75% 100%,rgba(255,78,205,.34),transparent 65%);
+ animation:gatePulse 3.5s ease-in-out infinite alternate;
+}
+@keyframes gatePulse{
+ 0%{opacity:.65;transform:scaleY(.95)}
+ 100%{opacity:1;transform:scaleY(1.08)}
+}
+.gate-box{
+ position:relative;width:min(430px,94vw);padding:34px 28px;
+ border-radius:24px;text-align:center;
+ background:rgba(10,20,42,.86);
+ border:1px solid rgba(0,212,255,.32);
+ box-shadow:0 0 45px rgba(0,212,255,.18),0 0 45px rgba(255,78,205,.14);
+ backdrop-filter:blur(18px);
+ transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .45s ease;
+}
+.gate-box.spin-out{transform:rotateY(180deg) scale(.85);opacity:0}
+.gate-box.spin-in{animation:gateSpinIn .65s cubic-bezier(.22,1,.36,1) both}
+@keyframes gateSpinIn{
+ 0%{transform:rotateY(-160deg) scale(.86);opacity:0}
+ 100%{transform:rotateY(0deg) scale(1);opacity:1}
+}
+.neon-ring{
+ width:92px;height:92px;margin:0 auto 18px;border-radius:50%;
+ display:grid;place-items:center;position:relative;
+ background:rgba(5,12,28,.9);
+ box-shadow:0 0 25px rgba(0,212,255,.45),0 0 35px rgba(255,78,205,.3),inset 0 0 18px rgba(0,212,255,.25);
+}
+.neon-ring::before{
+ content:"";position:absolute;inset:-4px;border-radius:50%;
+ background:conic-gradient(var(--blue),var(--pink),var(--purple),var(--blue));
+ -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+ -webkit-mask-composite:xor;mask-composite:exclude;padding:3px;
+ animation:ringRotate 4s linear infinite;
+}
+@keyframes ringRotate{to{transform:rotate(360deg)}}
+.neon-ring i{font-size:32px;color:var(--blue);text-shadow:0 0 14px var(--blue)}
+.gate-title{font:800 24px 'Orbitron',sans-serif;letter-spacing:1.5px;margin-bottom:6px}
+.gate-title span{color:var(--blue)}
+.gate-sub{font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.6}
+.gate-input{
+ width:100%;padding:13px 15px;border-radius:11px;
+ border:1px solid rgba(0,212,255,.35);
+ background:rgba(2,8,20,.75);color:var(--text);
+ outline:none;font-size:14px;margin-bottom:14px;transition:.25s;
+}
+.gate-input:focus{border-color:var(--pink);box-shadow:0 0 16px rgba(255,78,205,.25)}
+.gate-error{color:#ff7b9c;font-size:12px;min-height:18px;margin-bottom:10px}
+.ready-card{display:none;animation:fadeUp .35s ease}
+.ready-card.active{display:block}
+.ready-badge{
+ display:inline-block;padding:6px 14px;border-radius:999px;
+ background:rgba(0,212,255,.12);border:1px solid rgba(0,212,255,.35);
+ color:var(--blue);font-weight:600;font-size:13px;margin-bottom:18px;
+}
+.gate-actions{display:flex;flex-direction:column;gap:10px}
+.btn-pink-outline{
+ background:transparent;border:1px solid var(--pink);color:#ff8ae0;
+ padding:11px 18px;border-radius:9px;font-weight:600;transition:.25s;
+}
+.btn-pink-outline:hover{background:rgba(255,78,205,.16);color:#fff}
+
+/* Top-Right Corner User Pill */
+.user-pill{
+ display:inline-flex;align-items:center;gap:7px;
+ padding:7px 12px;border-radius:999px;
+ border:1px solid rgba(0,212,255,.45);
+ background:rgba(0,212,255,.12);
+ color:var(--text);font-size:12px;font-weight:600;
+ transition:.25s;max-width:155px;
+}
+.user-pill:hover{border-color:var(--pink);box-shadow:0 0 15px rgba(255,78,205,.25)}
+.user-pill i{color:var(--green)}
+.user-pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Username Change Modal */
+#userModal{
+ position:fixed;inset:0;z-index:3600;
+ background:rgba(2,6,18,.78);backdrop-filter:blur(10px);
+ display:none;align-items:center;justify-content:center;padding:18px;
+}
+#userModal.open{display:flex}
+.modal-card{
+ width:min(410px,94vw);padding:26px;border-radius:20px;
+ background:var(--bg2);border:1px solid var(--border);
+ box-shadow:0 0 40px rgba(0,212,255,.2);
+}
+.modal-card h3{font-family:'Orbitron',sans-serif;font-size:18px;margin-bottom:10px}
+.current-user-box{
+ padding:10px 12px;border-radius:9px;margin:10px 0 14px;
+ background:rgba(0,212,255,.08);border:1px solid var(--border);
+ font-size:13px;color:var(--blue);
+}
+.modal-card input{
+ width:100%;padding:11px 13px;border-radius:9px;
+ border:1px solid var(--border);background:rgba(0,0,0,.25);
+ color:var(--text);margin:8px 0 14px;outline:none;
+}
+.modal-card input:focus{border-color:var(--blue)}
+.modal-btns{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+
+/* Animated Red "Out" Button Centered Below Confirm */
+.red-out-wrap{
+ margin-top:18px;
+ padding-top:16px;
+ border-top:1px dashed rgba(255,77,109,.35);
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:6px;
+}
+.btn-red-out{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:8px;
+ padding:10px 28px;
+ border-radius:999px;
+ border:1.5px solid #ff4d6d;
+ background:linear-gradient(135deg,#ff1e42,#b91c1c);
+ color:#ffffff;
+ font-weight:700;
+ font-size:13px;
+ letter-spacing:.8px;
+ box-shadow:0 0 18px rgba(255,30,66,.55),0 0 32px rgba(220,38,38,.35);
+ animation:redOutPulse 1.8s ease-in-out infinite;
+ transition:transform .2s ease,filter .2s ease;
+}
+.btn-red-out:hover{
+ transform:translateY(-2px) scale(1.04);
+ filter:brightness(1.12);
+ box-shadow:0 0 26px rgba(255,50,80,.85),0 0 44px rgba(239,68,68,.55);
+}
+.btn-red-out:active{
+ transform:scale(.96);
+}
+@keyframes redOutPulse{
+ 0%,100%{
+  box-shadow:0 0 14px rgba(255,30,66,.5),0 0 26px rgba(220,38,38,.28);
+ }
+ 50%{
+  box-shadow:0 0 26px rgba(255,60,92,.9),0 0 46px rgba(239,68,68,.55);
+ }
+}
+
+.glass{
+ background:var(--card);border:1px solid var(--border);
+ border-radius:18px;box-shadow:var(--shadow);
+ backdrop-filter:blur(15px);
+}
+.neon{color:var(--blue);text-shadow:0 0 15px rgba(0,212,255,.5)}
+.btn{
+ border:1px solid var(--blue);padding:12px 20px;border-radius:9px;
+ background:linear-gradient(120deg,var(--blue),#2787ff);
+ color:#03111e;font-weight:700;display:inline-flex;
+ align-items:center;justify-content:center;gap:9px;transition:.3s;
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 0 22px var(--blue)}
+.btn-outline{background:transparent;color:var(--blue)}
+.btn-outline:hover{background:var(--blue);color:#00111e}
+.btn-sm{padding:8px 13px;font-size:12px;border-radius:8px}
+.icon-btn{
+ background:transparent;border:1px solid var(--border);
+ color:var(--text);width:39px;height:39px;border-radius:9px;
+ display:inline-grid;place-items:center;
+}
+header{
+ position:fixed;top:3px;left:0;width:100%;z-index:1000;
+ padding:14px 0;background:rgba(4,10,25,.85);
+ border-bottom:1px solid var(--border);backdrop-filter:blur(16px);
+}
+body.light header{background:rgba(240,247,255,.9)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font:800 24px 'Orbitron';letter-spacing:2px;color:var(--blue)}
+.nav-links{display:flex;align-items:center;gap:20px}
+.nav-links a{font-size:12px;color:var(--muted);transition:.3s}
+.nav-links a:hover{color:var(--blue)}
+.nav-actions{display:flex;gap:8px;align-items:center}
+.menu-btn{display:none}
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:120px}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:50px}
+.eyebrow{color:var(--blue);font-size:12px;letter-spacing:4px;margin-bottom:18px}
+.hero h1{font:800 clamp(38px,6vw,70px) 'Orbitron';line-height:1.2;margin-bottom:20px}
+.hero h1 span{color:var(--blue);text-shadow:0 0 30px rgba(0,212,255,.5)}
+.hero h2{font-size:clamp(18px,3vw,26px);margin-bottom:17px}
+.hero-text{color:var(--muted);line-height:1.9;max-width:600px;margin-bottom:25px}
+.hero-buttons{display:flex;gap:13px;flex-wrap:wrap}
+.hero-social{display:flex;gap:19px;margin-top:28px}
+.hero-social a{color:var(--muted);font-size:20px;transition:.3s}
+.hero-social a:hover{color:var(--blue);transform:translateY(-5px)}
+.profile-wrap{display:flex;justify-content:center}
+.profile{
+ width:min(340px,75vw);aspect-ratio:1;border-radius:50%;
+ border:2px solid var(--blue);padding:10px;
+ box-shadow:0 0 35px rgba(0,212,255,.35),inset 0 0 30px rgba(0,212,255,.15);
+ animation:float 4s ease-in-out infinite,glow 3s ease-in-out infinite alternate;
+}
+.profile img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+@keyframes float{50%{transform:translateY(-15px)}}
+@keyframes glow{to{box-shadow:0 0 60px rgba(0,212,255,.6)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.section-title{text-align:center;margin-bottom:45px}
+.section-title h2{font:700 clamp(26px,4vw,39px) 'Orbitron';margin-bottom:12px}
+.section-title h2 span{color:var(--blue)}
+.section-title p{color:var(--muted)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.about-card{padding:28px;line-height:1.9;color:var(--muted)}
+.about-card h3{color:var(--text);margin-bottom:14px}
+.info-list{list-style:none}
+.info-list li{margin:10px 0}
+.info-list i{color:var(--blue);width:25px}
+.skills-grid,.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.skill-card,.project-card{padding:25px;transition:.35s;transform-style:preserve-3d}
+.skill-card:hover,.project-card:hover{transform:translateY(-8px) rotateX(2deg);border-color:var(--blue)}
+.skill-icon,.project-icon{font-size:33px;color:var(--blue);margin-bottom:15px}
+.skill-card h3,.project-card h3{margin-bottom:10px}
+.skill-card p,.project-card p{color:var(--muted);font-size:13px;line-height:1.8}
+.progress{height:7px;background:rgba(120,150,180,.2);border-radius:20px;margin-top:15px;overflow:hidden}
+.progress span{
+ display:block;height:100%;width:0;
+ background:linear-gradient(90deg,var(--blue),var(--purple));
+ border-radius:20px;transition:width 1.5s ease;
+}
+.project-card .btn{margin-top:17px;font-size:12px;padding:9px 14px}
+.tools-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.tool-card{padding:24px;transition:.3s}
+.tool-card:hover{border-color:var(--blue);transform:translateY(-4px)}
+.tool-card h3{margin-bottom:12px}
+.tool-card p{font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:12px}
+.tool-card input,.tool-card textarea,.tool-card select{
+ width:100%;padding:12px;margin:7px 0;
+ background:rgba(0,0,0,.2);border:1px solid var(--border);
+ color:var(--text);border-radius:8px;outline:none;
+}
+.tool-card input:focus,.tool-card textarea:focus{border-color:var(--blue)}
+.tool-card select option{background:#10203b;color:white}
+.tool-card textarea{resize:vertical}
+.tool-card .btn{margin-top:8px}
+.output{
+ margin-top:12px;padding:12px;border-radius:8px;
+ background:rgba(0,0,0,.25);color:var(--blue);
+ font:13px 'Fira Code',monospace;min-height:38px;overflow-wrap:anywhere;
+}
+
+/* Dashboard Summary Strip inside Fun Zone */
+.dashboard-strip{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));
+ gap:12px;margin-bottom:22px;
+}
+.dash-pill{
+ padding:14px 16px;border-radius:14px;
+ background:rgba(0,0,0,.25);border:1px solid var(--border);
+ display:flex;flex-direction:column;gap:4px;
+}
+.dash-pill small{color:var(--muted);font-size:11px}
+.dash-pill strong{color:var(--blue);font-family:'Orbitron',sans-serif;font-size:16px}
+
+/* Password Strength Meter */
+.strength-meter-wrap{
+ margin-top:10px;background:rgba(0,0,0,.3);
+ border:1px solid var(--border);border-radius:999px;
+ height:12px;overflow:hidden;
+}
+.strength-meter-bar{
+ height:100%;width:0%;border-radius:999px;
+ transition:width .4s cubic-bezier(.22,1,.36,1),background .4s ease,box-shadow .4s ease;
+}
+.strength-badge{
+ display:inline-block;margin-top:10px;padding:4px 11px;
+ border-radius:999px;font-size:12px;font-weight:700;
+ background:rgba(0,212,255,.12);color:var(--blue);
+}
+
+/* Live Playground & Matrix Toggle */
+.playground-preview{
+ margin-top:12px;width:100%;height:165px;border-radius:10px;
+ border:1px solid var(--border);background:#ffffff;color:#111827;
+}
+.matrix-banner-box{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:12px;flex-wrap:wrap;padding:14px;border-radius:12px;
+ background:rgba(0,0,0,.28);border:1px solid var(--border);
+}
+
+/* Gemini Mode Controls */
+.gemini-bar{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;flex-wrap:wrap;margin-bottom:10px;
+ padding:10px 12px;border-radius:10px;
+ background:rgba(0,0,0,.25);border:1px solid var(--border);
+ font-size:12px;
+}
+.gemini-key-wrap{
+ display:none;margin-bottom:10px;padding:10px 12px;border-radius:10px;
+ background:rgba(0,0,0,.28);border:1px dashed var(--border);
+}
+.gemini-key-wrap.active{display:block}
+.gemini-key-row{display:flex;gap:8px;align-items:center}
+.gemini-key-row input{margin:0!important;flex:1}
+
+/* Game Lobby Launcher Cards */
+.game-lobby-grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:14px;margin-top:12px;
+}
+.lobby-tile{
+ padding:18px;border-radius:14px;text-align:left;
+ background:rgba(0,0,0,.25);border:1px solid var(--border);
+ color:var(--text);transition:.25s;display:flex;flex-direction:column;gap:8px;
+}
+.lobby-tile:hover{
+ border-color:var(--blue);transform:translateY(-4px);
+ box-shadow:0 0 22px rgba(0,212,255,.18);
+}
+.lobby-tile i{font-size:22px;color:var(--blue)}
+.lobby-tile strong{font-size:14px}
+.lobby-tile span{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* Dedicated Large Game Room Modal */
+#gameRoomModal{
+ position:fixed;inset:0;z-index:3800;
+ background:rgba(3,8,20,.92);backdrop-filter:blur(16px);
+ display:none;flex-direction:column;padding:18px;overflow-y:auto;
+}
+#gameRoomModal.open{display:flex;animation:fadeUp .28s ease}
+.room-shell{
+ width:min(1120px,96vw);margin:auto;
+ background:var(--bg2);border:1px solid rgba(0,212,255,.35);
+ border-radius:22px;padding:24px;
+ box-shadow:0 0 50px rgba(0,212,255,.16);
+}
+.room-header{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--border);
+ flex-wrap:wrap;
+}
+.room-header h3{font-family:'Orbitron',sans-serif;font-size:clamp(18px,3vw,24px);color:var(--blue)}
+.room-points-bar{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+ flex-wrap:wrap;padding:10px 14px;margin-bottom:14px;
+ border-radius:12px;background:rgba(0,0,0,.28);border:1px solid var(--border);
+ font-size:13px;
+}
+.room-stage{display:none}
+.room-stage.active{display:block;animation:fadeUp .25s ease}
+
+/* Pattern Memory Grid */
+.pattern-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+ width:min(330px,84vw);aspect-ratio:1;margin:16px auto;
+}
+.pattern-cell{
+ border-radius:14px;border:1px solid var(--border);
+ background:rgba(0,212,255,.08);color:var(--text);
+ font-weight:700;font-size:20px;transition:.18s;
+}
+.pattern-cell.lit{
+ background:linear-gradient(135deg,var(--blue),var(--pink));
+ color:#041020;transform:scale(1.05);
+ box-shadow:0 0 22px rgba(0,212,255,.6);
+}
+
+/* Cross & Zero Board */
+.ttt-board{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+ width:min(330px,84vw);aspect-ratio:1;margin:16px auto;
+}
+.ttt-cell{
+ border-radius:16px;border:1px solid var(--border);
+ background:rgba(0,212,255,.07);
+ font:800 clamp(28px,6vw,42px) 'Orbitron',sans-serif;
+ display:grid;place-items:center;transition:.2s;
+}
+.ttt-cell.x{color:var(--blue);text-shadow:0 0 14px rgba(0,212,255,.7)}
+.ttt-cell.o{color:var(--pink);text-shadow:0 0 14px rgba(255,78,205,.7)}
+.ttt-cell.win{background:rgba(100,255,176,.2);border-color:var(--green)}
+
+/* Color Stroop */
+.stroop-stage{
+ padding:28px;border-radius:16px;text-align:center;
+ background:rgba(0,0,0,.28);border:1px solid var(--border);margin:14px 0;
+}
+.stroop-word{font:800 clamp(30px,7vw,48px) 'Orbitron',sans-serif;letter-spacing:4px}
+.stroop-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:12px}
+.stroop-btn{
+ padding:13px;border-radius:10px;border:1px solid var(--border);
+ background:rgba(255,255,255,.06);color:var(--text);font-weight:700;
+}
+
+/* Brain Logic Puzzle (15-Number Tile Arrangement) */
+.logic-board{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
+ width:min(340px,88vw);aspect-ratio:1;margin:16px auto;
+}
+.logic-tile{
+ border-radius:12px;border:1px solid var(--border);
+ background:rgba(0,212,255,.12);color:var(--text);
+ font:700 clamp(18px,4vw,24px) 'Orbitron',sans-serif;
+ display:grid;place-items:center;transition:.15s;
+}
+.logic-tile:hover{border-color:var(--pink);transform:scale(1.03)}
+.logic-tile.empty{
+ background:rgba(0,0,0,.22);border-style:dashed;pointer-events:none;
+}
+.logic-tile.correct-spot{
+ border-color:var(--green);color:var(--green);
+}
+
+/* Straight Boat Arena */
+.straight-canvas{
+ width:100%;height:min(420px,54vh);display:block;
+ border-radius:16px;border:1px solid rgba(0,212,255,.3);
+ background:#061224;touch-action:none;
+}
+
+/* Boat Room Split: Large Water Canvas + Side Circular Tap Pad */
+.boat-room-layout{
+ display:grid;grid-template-columns:1fr 200px;gap:16px;align-items:center;
+}
+.boat-side-pad{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ gap:10px;padding:14px;border-radius:16px;
+ background:rgba(0,0,0,.28);border:1px solid var(--border);
+}
+.boat-throttle-circle{
+ width:126px;height:126px;border-radius:50%;
+ border:2px solid var(--blue);
+ background:radial-gradient(circle,rgba(0,212,255,.28),rgba(255,78,205,.14));
+ box-shadow:0 0 28px rgba(0,212,255,.32);
+ color:#fff;font-weight:700;font-size:13px;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+ user-select:none;touch-action:manipulation;transition:transform .1s ease;
+}
+.boat-throttle-circle:active{transform:scale(.93)}
+
+/* Brain Card Matching Grid */
+.match-grid{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
+ width:min(380px,90vw);margin:16px auto;
+}
+.match-card{
+ aspect-ratio:1;border-radius:14px;border:1px solid var(--border);
+ background:rgba(0,212,255,.08);color:var(--text);
+ font-size:24px;font-weight:700;transition:.2s;
+}
+.match-card.open{
+ background:linear-gradient(135deg,rgba(0,212,255,.25),rgba(168,85,247,.25));
+ border-color:var(--blue);transform:scale(1.03);
+}
+.match-card.matched{
+ background:rgba(100,255,176,.2);border-color:var(--green);color:var(--green);
+}
+
+/* Dedicated AI Agent Room Styles (MARK LVII Knowledge Center styled for Room) */
+.mark-shell{display:grid;gap:28px;color:var(--text)}
+.mark-hero{
+ padding:24px;border-radius:18px;
+ background:linear-gradient(135deg,rgba(0,212,255,.12),rgba(168,85,247,.12),rgba(255,78,205,.08));
+ border:1px solid var(--border);
+}
+.mark-eyebrow{
+ display:inline-flex;gap:8px;align-items:center;
+ border:1px solid rgba(0,212,255,.35);color:var(--blue);
+ background:rgba(0,212,255,.08);border-radius:999px;
+ padding:5px 12px;font-size:11px;font-weight:700;
+ letter-spacing:.14em;text-transform:uppercase;
+}
+.mark-pulse{
+ width:7px;height:7px;border-radius:50%;
+ background:var(--green);box-shadow:0 0 12px var(--green);
+}
+.mark-hero h1{
+ font:800 clamp(28px,5vw,48px) 'Orbitron',sans-serif;
+ line-height:1.1;margin:14px 0 8px;
+ background:linear-gradient(90deg,#fff 8%,var(--blue) 52%,var(--pink) 95%);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.mark-lead{color:var(--muted);font-size:15px;margin:0}
+.mark-hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.mark-chip{
+ border:1px solid var(--border);background:rgba(0,0,0,.28);
+ padding:6px 12px;border-radius:999px;color:var(--text);font-size:12px;
+}
+.mark-sec-head{
+ display:flex;align-items:flex-end;justify-content:space-between;
+ gap:14px;margin-bottom:14px;flex-wrap:wrap;
+}
+.mark-kicker{font-size:11px;color:var(--blue);letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.mark-sec-head h2{font-family:'Orbitron',sans-serif;font-size:clamp(20px,3vw,28px);margin:4px 0 0}
+.mark-sub{color:var(--muted);font-size:13px;margin:4px 0 0;max-width:720px}
+.mark-featured{
+ padding:22px;display:grid;grid-template-columns:1.25fr .75fr;gap:24px;
+ border-radius:18px;background:rgba(10,20,42,.82);border:1px solid var(--border);
+}
+.mark-project-label{color:var(--blue);font-size:11px;letter-spacing:.15em;font-weight:700}
+.mark-project-title{font:800 clamp(26px,4vw,38px) 'Orbitron',sans-serif;margin:8px 0 6px}
+.mark-project-title small{font-size:.48em;color:var(--pink);vertical-align:middle}
+.mark-creator{color:var(--muted);font-size:13px;margin-bottom:10px}
+.mark-desc{color:var(--muted);font-size:13px;line-height:1.75}
+.mark-actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.mark-statusline{display:flex;gap:8px;align-items:center;color:var(--green);font-size:12px}
+.mark-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:center}
+.mark-fact{
+ padding:13px;border:1px solid var(--border);
+ background:rgba(0,0,0,.26);border-radius:14px;
+}
+.mark-fact strong{display:block;font-size:16px;color:var(--blue)}
+.mark-fact span{font-size:11px;color:var(--muted)}
+.mark-fact.full{grid-column:1/-1}
+.mark-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.mark-feature-card{
+ padding:16px;border-radius:16px;background:rgba(10,20,42,.78);
+ border:1px solid var(--border);transition:.2s;
+}
+.mark-feature-card:hover{transform:translateY(-3px);border-color:var(--blue)}
+.mark-feature-icon{
+ width:36px;height:36px;border-radius:11px;display:grid;place-items:center;
+ font-size:17px;color:var(--blue);
+ background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.22);
+}
+.mark-feature-card h3{font-size:14px;margin:12px 0 4px}
+.mark-feature-card p{font-size:12px;color:var(--muted);margin:0;line-height:1.6}
+.mark-tag{
+ display:inline-block;margin-top:10px;font-size:9px;
+ letter-spacing:.08em;text-transform:uppercase;color:var(--green);
+ border:1px solid rgba(100,255,176,.28);border-radius:999px;padding:2px 7px;
+}
+.mark-search{
+ width:min(100%,300px);background:rgba(0,0,0,.32);
+ border:1px solid var(--border);color:var(--text);
+ padding:10px 13px;border-radius:10px;outline:none;
+}
+.mark-search:focus{border-color:var(--blue)}
+.mark-terminal{border-radius:18px;overflow:hidden;border:1px solid var(--border);background:rgba(5,12,28,.88)}
+.mark-terminal-head{
+ display:flex;align-items:center;justify-content:space-between;
+ padding:12px 16px;border-bottom:1px solid var(--border);background:rgba(0,0,0,.35);
+}
+.mark-dots{display:flex;gap:6px}
+.mark-dots i{width:8px;height:8px;border-radius:50%;background:#f2788c;display:block}
+.mark-dots i:nth-child(2){background:#f4cb70}
+.mark-dots i:nth-child(3){background:#73e7b5}
+.mark-terminal-body{padding:16px;display:grid;gap:9px}
+.mark-cmdline{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ padding:9px 12px;border:1px solid rgba(255,255,255,.07);
+ background:rgba(0,0,0,.32);border-radius:10px;
+}
+.mark-cmdline code{color:#b9f6ff;font:12px/1.6 'Fira Code',monospace;overflow-wrap:anywhere}
+.mark-prompt{color:var(--green);margin-right:8px}
+.mark-term-note{color:var(--muted);font-size:12px;margin:0 16px 16px}
+.mark-split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.mark-info-card{padding:18px;border-radius:16px;background:rgba(10,20,42,.8);border:1px solid var(--border)}
+.mark-info-card h3{margin:0 0 12px;font-size:16px}
+.mark-checklist{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.mark-checklist li{display:flex;gap:8px;color:var(--muted);font-size:12px;line-height:1.6}
+.mark-checklist li:before{content:"✓";color:var(--green);font-weight:800}
+.mark-notice{
+ padding:12px 14px;border-radius:12px;
+ border:1px solid rgba(255,209,102,.3);
+ background:rgba(255,209,102,.06);
+ color:#fde68a;font-size:12px;margin-top:12px;
+}
+.mark-cmd-groups{display:grid;gap:12px}
+.mark-cmd-group{padding:16px;border-radius:16px;background:rgba(10,20,42,.8);border:1px solid var(--border)}
+.mark-group-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.mark-group-head h3{margin:0;font-size:15px}
+.mark-cmd-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mark-cmd-item{
+ border:1px solid rgba(255,255,255,.08);
+ background:rgba(0,0,0,.28);border-radius:12px;padding:12px;
+}
+.mark-cmd-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.mark-cmd-top strong{font-size:12px}
+.mark-cmd-item blockquote{
+ margin:8px 0 5px;padding:0;color:#baf4ff;font-size:12px;
+ font-family:'Fira Code',monospace;overflow-wrap:anywhere;
+}
+.mark-cmd-item p{font-size:11px;color:var(--muted);margin:0 0 8px}
+.mark-empty{display:none;color:var(--muted);padding:16px;text-align:center;font-size:13px}
+.mark-tree{
+ font:12px/1.85 'Fira Code',monospace;
+ color:#c5d4fa;white-space:pre-wrap;overflow-wrap:anywhere;
+ max-height:380px;overflow-y:auto;padding-right:6px;
+}
+.mark-tree .folder{color:var(--blue)}
+.mark-tree .file{color:#eef6ff}
+.mark-tree .comment{color:#8492b7}
+.mark-accordion{display:grid;gap:9px}
+.mark-acc-item{border-radius:14px;border:1px solid var(--border);background:rgba(10,20,42,.8);overflow:hidden}
+.mark-acc-toggle{
+ width:100%;display:flex;justify-content:space-between;align-items:center;
+ text-align:left;padding:14px 16px;background:transparent;border:0;
+ color:var(--text);font-weight:700;font-size:13px;
+}
+.mark-acc-content{padding:0 16px 16px;color:var(--muted);font-size:12px;line-height:1.7;display:none}
+.mark-acc-item.open .mark-acc-content{display:block}
+.mark-acc-item.open .mark-chev{transform:rotate(180deg)}
+.mark-chev{transition:.2s;color:var(--blue)}
+
+/* Bonus Tool: Animated Focus Breath Pulse */
+.breath-circle{
+ width:96px;height:96px;margin:14px auto;border-radius:50%;
+ display:grid;place-items:center;font-size:12px;font-weight:700;
+ color:#03111e;
+ background:radial-gradient(circle,var(--green),var(--blue));
+ box-shadow:0 0 25px rgba(0,212,255,.45);
+ transition:transform 4s ease-in-out,box-shadow 4s ease-in-out;
+}
+.breath-circle.expand{
+ transform:scale(1.38);
+ box-shadow:0 0 42px rgba(100,255,176,.7);
+}
+
+.terminal{background:#020914;border:1px solid var(--border);border-radius:12px;padding:16px;font-family:'Fira Code',monospace}
+.terminal-output{height:190px;overflow:auto;color:#7df9a5;font-size:12px;line-height:1.8;white-space:pre-wrap}
+.terminal-input-row{display:flex;gap:8px;margin-top:10px}
+.terminal-input-row input{flex:1;background:#071326;color:white;border:1px solid #17435a;padding:10px;border-radius:6px}
+.terminal-input-row button{background:var(--blue);border:0;padding:0 14px;border-radius:6px}
+.chat-box{height:240px;overflow:auto;padding:12px;background:rgba(0,0,0,.2);border-radius:10px;margin-bottom:10px}
+.chat-msg{padding:10px 12px;border-radius:10px;margin:8px 0;max-width:90%;font-size:12px;line-height:1.65;overflow-wrap:anywhere;white-space:pre-line}
+.bot{background:rgba(0,212,255,.13)}
+.user{background:rgba(168,85,247,.2);margin-left:auto}
+.chat-input-row{display:flex;gap:8px}
+.chat-input-row input{flex:1;min-width:0}
+.tool-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#qrBox{margin-top:12px;background:white;padding:12px;display:inline-block;border-radius:8px;min-height:10px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.contact-card{padding:25px}
+.contact-card p{color:var(--muted);margin:12px 0}
+.contact-card input,.contact-card textarea{
+ width:100%;padding:12px;margin:8px 0;border-radius:8px;
+ background:transparent;color:var(--text);border:1px solid var(--border);
+}
+.contact-card textarea{min-height:120px;resize:vertical}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.stat-card{text-align:center;padding:25px}
+.stat-card strong{font:700 35px 'Orbitron';color:var(--blue);display:block}
+.stat-card p{color:var(--muted);font-size:13px}
+footer{padding:30px 0;text-align:center;border-top:1px solid var(--border);color:var(--muted)}
+footer span{color:var(--blue)}
+#topBtn{
+ position:fixed;bottom:22px;right:20px;width:44px;height:44px;
+ border-radius:50%;border:0;background:var(--blue);color:#00111e;
+ display:none;z-index:900;font-size:18px;
+}
+.reveal{opacity:0;transform:translateY(35px);transition:.8s}
+.reveal.show{opacity:1;transform:translateY(0)}
+#toast{
+ position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);
+ background:var(--blue);color:#00111e;padding:11px 18px;border-radius:9px;
+ font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:4600;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:950px){
+ .mark-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px){
+ .nav-links{display:none;position:absolute;top:68px;left:4%;width:92%;padding:22px;background:var(--card);border:1px solid var(--border);border-radius:14px;flex-direction:column;align-items:flex-start}
+ .nav-links.open{display:flex}
+ .menu-btn{display:block}
+ .hero-grid{grid-template-columns:1fr;text-align:center}
+ .hero-text{margin-left:auto;margin-right:auto}
+ .hero-buttons,.hero-social{justify-content:center}
+ .profile-wrap{grid-row:1}
+ .profile{width:220px}
+ .skills-grid,.project-grid{grid-template-columns:repeat(2,1fr)}
+ .boat-room-layout{grid-template-columns:1fr}
+ .mark-featured,.mark-split{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ section{padding:75px 0}
+ .about-grid,.skills-grid,.project-grid,.tools-grid,.contact-grid,.stats-grid{grid-template-columns:1fr}
+ .hero h1{font-size:37px}
+ .logo{font-size:19px}
+ .nav-actions{gap:5px}
+ .user-pill{padding:6px 9px;font-size:11px;max-width:105px}
+ .straight-canvas{height:min(350px,46vh)}
+ .mark-grid,.mark-cmd-list{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+
+<body>
+<!-- 5-Second Top Welcome Banner -->
+<div id="welcomeBanner" role="status" aria-live="polite">
+ <i class="fas fa-sparkles"></i>
+ <span id="welcomeBannerText">Welcome!</span>
+</div>
+
+<!-- Falling Congratulatory Layer -->
+<div id="celebrationLayer" aria-hidden="true"></div>
+
+<!-- Initial Username Gate Screen -->
+<div id="entryGate">
+ <div class="gate-bottom-lights"></div>
+ <div class="gate-box" id="gateBox">
+  <div class="neon-ring"><i class="fas fa-user-astronaut"></i></div>
+  <h2 class="gate-title">STARS <span>GATE</span></h2>
+  <p class="gate-sub">Enter your username to continue. Kept in your browser until you press Out (no database).</p>
+
+  <div id="usernameStep">
+   <input type="text" id="gateUsernameInput" class="gate-input" placeholder="Enter your username..." maxlength="30" onkeydown="if(event.key==='Enter')submitGateUsername()">
+   <div class="gate-error" id="gateError"></div>
+   <button class="btn" style="width:100%" onclick="submitGateUsername()">
+    <i class="fas fa-arrow-right-to-bracket"></i> Submit Username
+   </button>
+  </div>
+
+  <div class="ready-card" id="readyStep">
+   <div class="ready-badge"><i class="fas fa-user-check"></i> Username: <span id="gatePreviewName"></span></div>
+   <div class="gate-actions">
+    <button class="btn" onclick="continueToWebsite()">
+     <i class="fas fa-globe"></i> Continue This Website
+    </button>
+    <button class="btn-pink-outline" onclick="backToUsernameInput()">
+     <i class="fas fa-pen"></i> Or Change Username
+    </button>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- Username Change Modal -->
+<div id="userModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal-card">
+  <h3 id="modalTitle"><i class="fas fa-user-pen neon"></i> Change Username</h3>
+  <p style="font-size:12px;color:var(--muted)">No database is used. Your username stays until you press Out.</p>
+  <div class="current-user-box">
+   Current Username: <strong id="modalCurrentUsername">Guest</strong>
+  </div>
+  <label for="newUsernameInput" style="font-size:13px">New Username</label>
+  <input type="text" id="newUsernameInput" placeholder="Type new username..." maxlength="30" onkeydown="if(event.key==='Enter')confirmUsernameChange()">
+  <div class="modal-btns">
+   <button class="btn btn-outline btn-sm" onclick="closeUserModal()">Cancel</button>
+   <button class="btn btn-sm" onclick="confirmUsernameChange()"><i class="fas fa-check"></i> Confirm</button>
+  </div>
+
+  <!-- Animated Red Out Button Centered Below Confirm -->
+  <div class="red-out-wrap">
+   <button type="button" class="btn-red-out" onclick="signOutToIntro()">
+    <i class="fas fa-right-from-bracket"></i> Out
+   </button>
+  </div>
+ </div>
+</div>
+
+<!-- Dedicated Spacious Game & AI Agent Room Modal -->
+<div id="gameRoomModal" role="dialog" aria-modal="true" aria-labelledby="roomTitle">
+ <div class="room-shell">
+  <div class="room-header">
+   <h3 id="roomTitle">Game Room</h3>
+   <button type="button" class="btn btn-outline btn-sm" onclick="closeGameRoom()"><i class="fas fa-xmark"></i> Exit Room</button>
+  </div>
+
+  <!-- Individual Game Points + Reset Points Bar (Hidden in AI Agent Room) -->
+  <div class="room-points-bar" id="roomPointsBar">
+   <div><strong>Game Points:</strong> <span id="roomPointsValue" style="color:var(--green);font-family:'Orbitron',sans-serif">0</span></div>
+   <button type="button" class="btn btn-outline btn-sm" onclick="resetCurrentGamePoints()"><i class="fas fa-rotate-left"></i> Reset This Game's Points</button>
+  </div>
+
+  <!-- Room 0: Pattern Memory -->
+  <div class="room-stage" id="roomStage0">
+   <p style="color:var(--muted);font-size:13px">Watch the glowing tiles in sequence, then tap them in the same order.</p>
+   <div class="pattern-grid" id="patternGrid"></div>
+   <div class="tool-actions" style="justify-content:center">
+    <button type="button" class="btn btn-sm" onclick="startPatternRound()">Start / Replay Pattern</button>
+   </div>
+   <div class="output" id="patternStatus">Level: 1 — Press Start to watch the pattern.</div>
+  </div>
+
+  <!-- Room 1: Cross & Zero vs AI -->
+  <div class="room-stage" id="roomStage1">
+   <p style="color:var(--muted);font-size:13px">You are <strong style="color:var(--blue)">X</strong> and STARS AI is <strong style="color:var(--pink)">O</strong>. Align 3 in a row to win!</p>
+   <div class="ttt-board" id="tttBoard"></div>
+   <div class="tool-actions" style="justify-content:center">
+    <button type="button" class="btn btn-sm" onclick="resetTTT()">New Match</button>
+   </div>
+   <div class="output" id="tttStatus">Your turn (X) — tap any square!</div>
+  </div>
+
+  <!-- Room 2: Color Reflex Focus -->
+  <div class="room-stage" id="roomStage2">
+   <p style="color:var(--muted);font-size:13px">Ignore the word text! Tap the button matching the <strong>INK COLOR</strong> of the word.</p>
+   <div class="stroop-stage">
+    <div class="stroop-word" id="stroopWord">CYAN</div>
+   </div>
+   <div class="stroop-options" id="stroopOptions"></div>
+   <div class="output" id="stroopStatus">Streak: 0 | Best: 0</div>
+  </div>
+
+  <!-- Room 3: Brain Logic Tile Slider (1-15 Puzzle to Boost Brain & Logic) -->
+  <div class="room-stage" id="roomStage3">
+   <p style="color:var(--muted);font-size:13px">Arrange numbers <strong>1 to 15</strong> in order by sliding tiles into the empty space. Great for brain logic & planning!</p>
+   <div class="logic-board" id="logicBoard"></div>
+   <div class="tool-actions" style="justify-content:center">
+    <button type="button" class="btn btn-sm" onclick="resetLogicPuzzle()">Shuffle Puzzle</button>
+   </div>
+   <div class="output" id="logicStatus">Moves: 0 | Correct Tiles: 0/15</div>
+  </div>
+
+  <!-- Room 4: Straight Boat Race (Tap Speed Pad + Screen Steer + Obstacles) -->
+  <div class="room-stage" id="roomStage4">
+   <p style="color:var(--muted);font-size:13px">Drag/touch on the water to steer. Tap the circular pad on the side—faster taps = faster speed, slower taps = slower speed. Obstacles slow you down until passed!</p>
+   <div class="boat-room-layout">
+    <canvas id="boatCanvas" class="straight-canvas" width="800" height="440"></canvas>
+    <div class="boat-side-pad">
+     <button type="button" class="boat-throttle-circle" id="boatTapPad" onclick="handleBoatTap()">
+      <i class="fas fa-gauge-high" style="font-size:22px;color:var(--blue)"></i>
+      <span>TAP SPEED</span>
+     </button>
+     <span style="font-size:11px;color:var(--muted);text-align:center" id="boatCadenceText">Tap rhythm: Steady</span>
+     <button type="button" class="btn btn-outline btn-sm" style="width:100%" onclick="resetBoatRace()">New Race</button>
+    </div>
+   </div>
+   <div class="output" id="boatStatus">You vs Computer AI — Tap circle for speed!</div>
+  </div>
+
+  <!-- Room 5: Brain Card Matching Game (Memory & Focus Booster) -->
+  <div class="room-stage" id="roomStage5">
+   <p style="color:var(--muted);font-size:13px">Flip two cards at a time to find all matching brain symbols and train your memory!</p>
+   <div class="match-grid" id="matchGrid"></div>
+   <div class="tool-actions" style="justify-content:center">
+    <button type="button" class="btn btn-sm" onclick="resetMatchGame()">Shuffle New Board</button>
+   </div>
+   <div class="output" id="matchStatus">Matches Found: 0 / 8 | Moves: 0</div>
+  </div>
+
+  <!-- Room 6: Dedicated AI Agent Room (STARS AI | MARK LVII Reference) -->
+  <div class="room-stage" id="roomStage6">
+   <div class="mark-shell">
+    <section class="mark-hero">
+     <span class="mark-eyebrow"><i class="mark-pulse"></i> STARS AI / KNOWLEDGE CENTER</span>
+     <h1>AI AGENT</h1>
+     <p class="mark-lead">Explore, Configure &amp; Learn Advanced AI Agents</p>
+     <div class="mark-hero-meta">
+      <span class="mark-chip">MARK LVII (57)</span>
+      <span class="mark-chip">Cross-platform assistant</span>
+      <span class="mark-chip">Repository-based reference</span>
+     </div>
+    </section>
+
+    <section>
+     <div class="mark-sec-head">
+      <div>
+       <div class="mark-kicker">Featured project</div>
+       <h2>Meet MARK LVII</h2>
+       <p class="mark-sub">A cross-platform personal AI assistant by FatihMakes, documented in the public repository.</p>
+      </div>
+     </div>
+     <article class="mark-featured">
+      <div>
+       <div class="mark-project-label">FEATURED / OPEN-SOURCE REFERENCE</div>
+       <h2 class="mark-project-title">MARK LVII <small>(57)</small></h2>
+       <p class="mark-creator">Created by <strong>FatihMakes</strong></p>
+       <p class="mark-desc">A real-time voice assistant designed to hear, see, speak and interact with a computer. The README describes Gemini Live as its default voice engine, optional local or third-party model providers, background agents, deep research, persistent memory and cross-platform desktop tools.</p>
+       <div class="mark-actions">
+        <a class="btn btn-sm" href="https://github.com/FatihMakes/Mark-LVII" target="_blank" rel="noopener noreferrer">↗ GitHub Repository</a>
+        <a class="btn btn-outline btn-sm" href="https://github.com/FatihMakes" target="_blank" rel="noopener noreferrer">↗ GitHub Creator</a>
+       </div>
+       <div class="mark-statusline"><i class="mark-pulse"></i> Repository checked · README describes MARK LVII</div>
+      </div>
+      <div class="mark-facts">
+       <div class="mark-fact"><strong>LVII / 57</strong><span>Project version name</span></div>
+       <div class="mark-fact"><strong>Python</strong><span>Primary project language</span></div>
+       <div class="mark-fact"><strong>3 OS</strong><span>Windows · macOS · Linux</span></div>
+       <div class="mark-fact"><strong>BY-NC 4.0</strong><span>Personal, non-commercial license</span></div>
+       <div class="mark-fact full"><strong>Current release</strong><span>MARK LVII · Background tasks, agent files, deep research and the unified routine engine.</span></div>
+      </div>
+     </article>
+    </section>
+
+    <section>
+     <div class="mark-sec-head">
+      <div>
+       <div class="mark-kicker">System capabilities</div>
+       <h2>What MARK LVII can do</h2>
+       <p class="mark-sub">These capability summaries are based on the repository README. Availability can depend on engine, operating system, permissions and optional setup.</p>
+      </div>
+      <input class="mark-search" id="markFeatureSearch" type="search" placeholder="Search capabilities..." aria-label="Search capabilities">
+     </div>
+     <div class="mark-grid" id="markFeatureGrid">
+      <article class="mark-feature-card" data-search="voice ai realtime audio speech hey jarvis"><div class="mark-feature-icon">♫</div><h3>Voice AI</h3><p>Real-time voice conversation, wake-word option, push-to-talk and audio device selection.</p><span class="mark-tag">Documented</span></article>
+      <article class="mark-feature-card" data-search="background ai agents tasks checkpoint resume stop steer"><div class="mark-feature-icon">◈</div><h3>Background AI Agents</h3><p>Long-running tasks can checkpoint, resume, stop, finish early or be redirected by voice.</p><span class="mark-tag">Documented</span></article>
+      <article class="mark-feature-card" data-search="deep research citations sources quote verify"><div class="mark-feature-icon">⌕</div><h3>Deep Research</h3><p>Plans research, reads source pages, verifies quoted text and writes a cited report.</p><span class="mark-tag">Documented</span></article>
+      <article class="mark-feature-card" data-search="persistent memory long term recall local store"><div class="mark-feature-icon">◎</div><h3>Persistent Memory</h3><p>Stores personal context and project facts locally, with on-demand recall and a memory panel.</p><span class="mark-tag">Documented</span></article>
+      <article class="mark-feature-card" data-search="computer control desktop system volume brightness wifi keyboard mouse"><div class="mark-feature-icon">⌘</div><h3>Computer Control</h3><p>Can launch apps, manage windows, use shortcuts and adjust supported system settings.</p><span class="mark-tag">Documented</span></article>
+      <article class="mark-feature-card" data-search="browser control tabs urls navigate"><div class="mark-feature-icon">◎</div><h3>Browser Control</h3><p>Can open URLs, navigate tabs and interact with a browser through voice tools.</p><span class="mark-tag">Documented</span></article>
+      <article class="mark-feature-card" data-search="file processing document read summarize questions"><div class="mark-feature-icon">▤</div><h3>File Processing</h3><p>Reads local documents, summarizes content and answers questions about files.</p><span class="mark-tag">Documented</span></article>
+      <article class="mark-feature-card" data-search="web search news research price compare duckduckgo gemini"><div class="mark-feature-icon">⌕</div><h3>Web Search</h3><p>Search modes include news, research, price, compare and search, with fallback behavior.</p><span class="mark-tag">Documented</span></article>
+      <article class="mark-feature-card" data-search="autonomous tasks multi step planning agent mode"><div class="mark-feature-icon">⟁</div><h3>Autonomous Tasks</h3><p>Agent mode supports higher-level planning for complex multi-step goals.</p><span class="mark-tag">Documented</span></article>
+      <article class="mark-feature-card" data-search="smart reminders routines schedule weekly quiet hours"><div class="mark-feature-icon">◷</div><h3>Smart Reminders</h3><p>OS-native scheduled notifications and routines, including weekly schedules and quiet hours.</p><span class="mark-tag">Documented</span></article>
+      <article class="mark-feature-card" data-search="local ai models ollama lm studio llama cpp vllm whisper piper"><div class="mark-feature-icon">⌂</div><h3>Local AI Models</h3><p>Optional local providers include Ollama, LM Studio, llama.cpp and vLLM; local speech options are available.</p><span class="mark-tag">Documented</span></article>
+      <article class="mark-feature-card" data-search="plugin system plugins python skills"><div class="mark-feature-icon">⊞</div><h3>Plugin System</h3><p>Optional skills can be added as Python files in the plugins folder and discovered at launch.</p><span class="mark-tag">Documented</span></article>
+      <article class="mark-feature-card" data-search="hardware monitoring cpu ram gpu temperature telemetry"><div class="mark-feature-icon">▥</div><h3>Hardware Monitoring</h3><p>HUD telemetry includes CPU, RAM, GPU and temperature readings where supported.</p><span class="mark-tag">Documented</span></article>
+      <article class="mark-feature-card" data-search="visual awareness screen capture webcam vision"><div class="mark-feature-icon">◉</div><h3>Visual Awareness</h3><p>Screen capture and webcam vision can be sent to the main assistant session.</p><span class="mark-tag">Documented</span></article>
+      <article class="mark-feature-card" data-search="multi language multilingual whisper piper language voice"><div class="mark-feature-icon">文</div><h3>Multi-language Support</h3><p>Language-aware responses and optional Whisper/Piper speech components support many languages.</p><span class="mark-tag">Documented</span></article>
+      <article class="mark-feature-card" data-search="remote dashboard phone qr pairing local network"><div class="mark-feature-icon">▣</div><h3>Remote Dashboard</h3><p>A phone dashboard can pair through a QR code and a one-time key on the local network.</p><span class="mark-tag">Documented</span></article>
+     </div>
+     <p class="mark-empty" id="markFeatureEmpty">No matching capabilities found.</p>
+    </section>
+
+    <section>
+     <div class="mark-sec-head">
+      <div>
+       <div class="mark-kicker">Quick start</div>
+       <h2>Installation Guide</h2>
+       <p class="mark-sub">Commands below follow the repository's README Quick Start. Run them in a terminal on the computer where you want MARK LVII installed.</p>
+      </div>
+     </div>
+     <div class="mark-terminal">
+      <div class="mark-terminal-head">
+       <div class="mark-dots"><i></i><i></i><i></i></div>
+       <span style="font-size:11px;color:var(--muted)">MARK-LVII / TERMINAL</span>
+       <button type="button" class="btn btn-outline btn-sm" id="markCopyAll">Copy all commands</button>
+      </div>
+      <div class="mark-terminal-body">
+       <div class="mark-cmdline"><code><span class="mark-prompt">$</span>git clone https://github.com/FatihMakes/Mark-LVII.git</code><button type="button" class="btn btn-outline btn-sm mark-copy" data-copy="git clone https://github.com/FatihMakes/Mark-LVII.git">Copy</button></div>
+       <div class="mark-cmdline"><code><span class="mark-prompt">$</span>cd Mark-LVII</code><button type="button" class="btn btn-outline btn-sm mark-copy" data-copy="cd Mark-LVII">Copy</button></div>
+       <div class="mark-cmdline"><code><span class="mark-prompt">$</span>python setup.py</code><button type="button" class="btn btn-outline btn-sm mark-copy" data-copy="python setup.py">Copy</button></div>
+       <div class="mark-cmdline"><code><span class="mark-prompt">$</span>python main.py</code><button type="button" class="btn btn-outline btn-sm mark-copy" data-copy="python main.py">Copy</button></div>
+      </div>
+      <p class="mark-term-note">The setup script checks the Python version and installs OS-specific dependencies. README also documents <code>pip install -r requirements.txt</code> as a manual alternative.</p>
+     </div>
+     <div class="mark-split">
+      <div class="mark-info-card">
+       <h3>System requirements</h3>
+       <ul class="mark-checklist">
+        <li>Python 3.11, 3.12 or 3.13</li>
+        <li>Windows 10/11, macOS or Linux</li>
+        <li>Microphone for voice interaction</li>
+        <li>Speakers for voice replies</li>
+        <li>Internet for online services / Gemini Live</li>
+        <li>GPU is not required for the HUD or default CPU local speech setup</li>
+       </ul>
+      </div>
+      <div class="mark-info-card">
+       <h3>Engine configuration</h3>
+       <ul class="mark-checklist">
+        <li>Gemini API key is needed only when using the Gemini engine — <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" style="color:var(--blue);text-decoration:underline">Get key from Google AI Studio</a></li>
+        <li>README says a fully local setup can run without a key or account</li>
+        <li>Optional local model providers: Ollama, LM Studio, llama.cpp, vLLM</li>
+        <li>Optional local speech: Whisper for recognition and Piper for voice</li>
+       </ul>
+       <div class="mark-notice">The user-provided setup commands are valid Quick Start commands from the README. The setup script is the recommended OS-aware installer.</div>
+      </div>
+     </div>
+    </section>
+
+    <section>
+     <div class="mark-sec-head">
+      <div>
+       <div class="mark-kicker">Voice interface examples</div>
+       <h2>AI Agent Command Library</h2>
+       <p class="mark-sub">Search and copy example phrases. These are examples, not a guarantee that every exact sentence is a built-in command; the assistant interprets natural language according to available tools and configuration.</p>
+      </div>
+      <input class="mark-search" id="markCommandSearch" type="search" placeholder="Search commands..." aria-label="Search commands">
+     </div>
+     <div class="mark-cmd-groups" id="markCommandGroups">
+      <section class="mark-cmd-group" data-group="general">
+       <div class="mark-group-head"><h3>01 / General Commands</h3><span class="mark-chip">Voice interaction</span></div>
+       <div class="mark-cmd-list">
+        <article class="mark-cmd-item" data-search="hey jarvis wake word activate assistant"><div class="mark-cmd-top"><strong>Wake Word</strong><button type="button" class="btn btn-outline btn-sm mark-copy" data-copy="Hey Jarvis">Copy</button></div><blockquote>“Hey Jarvis”</blockquote><p>README documents a local optional wake-word detector.</p></article>
+        <article class="mark-cmd-item" data-search="how are you greeting conversation"><div class="mark-cmd-top"><strong>Conversation</strong><button type="button" class="btn btn-outline btn-sm mark-copy" data-copy="How are you?">Copy</button></div><blockquote>“How are you?”</blockquote><p>Illustrative conversational phrase; not a dedicated tool action.</p></article>
+        <article class="mark-cmd-item" data-search="current time clock tell me time"><div class="mark-cmd-top"><strong>Time / Briefing</strong><button type="button" class="btn btn-outline btn-sm mark-copy" data-copy="Tell me the current time.">Copy</button></div><blockquote>“Tell me the current time.”</blockquote><p>Time is included in the documented opening briefing routine.</p></article>
+        <article class="mark-cmd-item" data-search="open chrome app launch"><div class="mark-cmd-top"><strong>Open Application</strong><button type="button" class="btn btn-outline btn-sm mark-copy" data-copy="Open Chrome.">Copy</button></div><blockquote>“Open Chrome.”</blockquote><p>Illustrative app-launch phrasing; supported apps depend on the OS name map.</p></article>
+        <article class="mark-cmd-item" data-search="open youtube browser video"><div class="mark-cmd-top"><strong>Open YouTube</strong><button type="button" class="btn btn-outline btn-sm mark-copy" data-copy="Open YouTube.">Copy</button></div><blockquote>“Open YouTube.”</blockquote><p>Illustrative browser/app request; YouTube links can open in the browser.</p></article>
+       </div>
+      </section>
+
+      <section class="mark-cmd-group" data-group="research">
+       <div class="mark-group-head"><h3>02 / Research Commands</h3><span class="mark-chip">Research + web search</span></div>
+       <div class="mark-cmd-list">
+        <article class="mark-cmd-item" data-search="research topic ten minutes background research"><div class="mark-cmd-top"><strong>Timed Research</strong><button type="button" class="btn btn-outline btn-sm mark-copy" data-copy="Research this topic for ten minutes.">Copy</button></div><blockquote>“Research this topic for ten minutes.”</blockquote><p>README gives a timed research request as a background-task example.</p></article>
+        <article class="mark-cmd-item" data-search="compare three products prices"><div class="mark-cmd-top"><strong>Compare Products</strong><button type="button" class="btn btn-outline btn-sm mark-copy" data-copy="Compare these three products.">Copy</button></div><blockquote>“Compare these three products.”</blockquote><p>README documents compare and price web-search modes.</p></article>
+        <article class="mark-cmd-item" data-search="latest news ai"><div class="mark-cmd-top"><strong>Latest AI News</strong><button type="button" class="btn btn-outline btn-sm mark-copy" data-copy="Find the latest news about AI.">Copy</button></div><blockquote>“Find the latest news about AI.”</blockquote><p>README documents news search and background topic monitoring.</p></article>
+        <article class="mark-cmd-item" data-search="detailed research report citations"><div class="mark-cmd-top"><strong>Research Report</strong><button type="button" class="btn btn-outline btn-sm mark-copy" data-copy="Write a detailed research report.">Copy</button></div><blockquote>“Write a detailed research report.”</blockquote><p>Research agent writes a cited report from investigated findings.</p></article>
+       </div>
+      </section>
+
+      <section class="mark-cmd-group" data-group="background">
+       <div class="mark-group-head"><h3>03 / Background Agent Commands</h3><span class="mark-chip">README examples</span></div>
+       <div class="mark-cmd-list">
+        <article class="mark-cmd-item" data-search="start research task background agent"><div class="mark-cmd-top"><strong>Start Task</strong><button type="button" class="btn btn-outline btn-sm mark-copy" data-copy="Start a research task.">Copy</button></div><blockquote>“Start a research task.”</blockquote><p>Starts a background task when the assistant interprets the request.</p></article>
+        <article class="mark-cmd-item" data-search="how is it going task status"><div class="mark-cmd-top"><strong>Check Progress</strong><button type="button" class="btn btn-outline btn-sm mark-copy" data-copy="How is it going?">Copy</button></div><blockquote>“How is it going?”</blockquote><p>README lists this as a way to ask about a running task.</p></article>
+        <article class="mark-cmd-item" data-search="stop it cancel background task"><div class="mark-cmd-top"><strong>Stop Task</strong><button type="button" class="btn btn-outline btn-sm mark-copy" data-copy="Stop it.">Copy</button></div><blockquote>“Stop it.”</blockquote><p>Background tasks can be cancelled or stopped.</p></article>
+        <article class="mark-cmd-item" data-search="enough write it up finish task"><div class="mark-cmd-top"><strong>Finish Early</strong><button type="button" class="btn btn-outline btn-sm mark-copy" data-copy="That's enough, write it up.">Copy</button></div><blockquote>“That's enough, write it up.”</blockquote><p>README lists this as a finish-early instruction.</p></article>
+        <article class="mark-cmd-item" data-search="prices euros steer task"><div class="mark-cmd-top"><strong>Redirect Research</strong><button type="button" class="btn btn-outline btn-sm mark-copy" data-copy="Also look at prices in euros.">Copy</button></div><blockquote>“Also look at prices in euros.”</blockquote><p>README lists this as an example of steering a task.</p></article>
+       </div>
+      </section>
+
+      <section class="mark-cmd-group" data-group="routine">
+       <div class="mark-group-head"><h3>04 / Routine Commands</h3><span class="mark-chip">README examples</span></div>
+       <div class="mark-cmd-list">
+        <article class="mark-cmd-item" data-search="friday 17:00 reminder weekly report"><div class="mark-cmd-top"><strong>Weekly Reminder</strong><button type="button" class="btn btn-outline btn-sm mark-copy" data-copy="Every Friday at 17:00 remind me to send the report.">Copy</button></div><blockquote>“Every Friday at 17:00 remind me to send the report.”</blockquote><p>README's explicit weekly reminder example.</p></article>
+        <article class="mark-cmd-item" data-search="move briefing 08:30 routine"><div class="mark-cmd-top"><strong>Change Briefing</strong><button type="button" class="btn btn-outline btn-sm mark-copy" data-copy="Move the briefing to 08:30.">Copy</button></div><blockquote>“Move the briefing to 08:30.”</blockquote><p>README's explicit routine-edit example.</p></article>
+        <article class="mark-cmd-item" data-search="quiet hours 23:00 07:00"><div class="mark-cmd-top"><strong>Quiet Hours</strong><button type="button" class="btn btn-outline btn-sm mark-copy" data-copy="Don't talk to me between 23:00 and 07:00.">Copy</button></div><blockquote>“Don't talk to me between 23:00 and 07:00.”</blockquote><p>README's explicit quiet-hours example.</p></article>
+       </div>
+      </section>
+
+      <section class="mark-cmd-group" data-group="computer">
+       <div class="mark-group-head"><h3>05 / Computer Commands</h3><span class="mark-chip">Tool-dependent examples</span></div>
+       <div class="mark-cmd-list">
+        <article class="mark-cmd-item" data-search="open notepad application"><div class="mark-cmd-top"><strong>Open Notepad</strong><button type="button" class="btn btn-outline btn-sm mark-copy" data-copy="Open Notepad.">Copy</button></div><blockquote>“Open Notepad.”</blockquote><p>Illustrative app-launch request; actual app name depends on platform.</p></article>
+        <article class="mark-cmd-item" data-search="adjust volume speaker"><div class="mark-cmd-top"><strong>Adjust Volume</strong><button type="button" class="btn btn-outline btn-sm mark-copy" data-copy="Adjust the volume.">Copy</button></div><blockquote>“Adjust the volume.”</blockquote><p>README documents volume controls; specify a level or amount for precision.</p></article>
+        <article class="mark-cmd-item" data-search="system information cpu ram gpu"><div class="mark-cmd-top"><strong>System Information</strong><button type="button" class="btn btn-outline btn-sm mark-copy" data-copy="Show my system information.">Copy</button></div><blockquote>“Show my system information.”</blockquote><p>System telemetry includes CPU, RAM, GPU and temperature where available.</p></article>
+        <article class="mark-cmd-item" data-search="open browser launch browser"><div class="mark-cmd-top"><strong>Open Browser</strong><button type="button" class="btn btn-outline btn-sm mark-copy" data-copy="Open my browser.">Copy</button></div><blockquote>“Open my browser.”</blockquote><p>Illustrative request using app-launch / browser tools.</p></article>
+       </div>
+      </section>
+
+      <section class="mark-cmd-group" data-group="files">
+       <div class="mark-group-head"><h3>06 / File Commands</h3><span class="mark-chip">Document tools</span></div>
+       <div class="mark-cmd-list">
+        <article class="mark-cmd-item" data-search="read document local file"><div class="mark-cmd-top"><strong>Read Document</strong><button type="button" class="btn btn-outline btn-sm mark-copy" data-copy="Read this document.">Copy</button></div><blockquote>“Read this document.”</blockquote><p>README documents local file reading; select or identify the intended file.</p></article>
+        <article class="mark-cmd-item" data-search="summarize file document"><div class="mark-cmd-top"><strong>Summarize File</strong><button type="button" class="btn btn-outline btn-sm mark-copy" data-copy="Summarize this file.">Copy</button></div><blockquote>“Summarize this file.”</blockquote><p>README documents file summarization.</p></article>
+        <article class="mark-cmd-item" data-search="explain code programming"><div class="mark-cmd-top"><strong>Explain Code</strong><button type="button" class="btn btn-outline btn-sm mark-copy" data-copy="Explain this code.">Copy</button></div><blockquote>“Explain this code.”</blockquote><p>Illustrative phrasing for file reading / code-helper capabilities.</p></article>
+       </div>
+      </section>
+     </div>
+     <p class="mark-empty" id="markCommandEmpty">No matching commands found.</p>
+    </section>
+
+    <section>
+     <div class="mark-sec-head">
+      <div>
+       <div class="mark-kicker">Repository map</div>
+       <h2>Agent Files &amp; Folder Structure</h2>
+       <p class="mark-sub">File and folder names below follow the repository README. Optional plugins and provider modules are loaded only when configured or used.</p>
+      </div>
+     </div>
+     <div class="mark-info-card">
+      <div class="mark-tree"><span class="folder">Mark-LVII/</span>
+├── <span class="file">main.py</span> <span class="comment">— main assistant loop, Gemini Live, audio and tool dispatch</span>
+├── <span class="file">ui.py</span> <span class="comment">— JarvisUI interface and compatibility exports</span>
+├── <span class="file">setup.py</span> <span class="comment">— OS-aware installer and Python version check</span>
+├── <span class="file">requirements.txt</span> <span class="comment">— Python dependencies</span>
+├── <span class="file">readme.md</span> <span class="comment">— project documentation and setup guide</span>
+├── <span class="file">AGENTS.md</span> <span class="comment">— contributor / coding-agent guidance</span>
+├── <span class="file">LICENSE</span> <span class="comment">— project license</span>
+├── <span class="file">.gitignore</span> <span class="comment">— excludes secrets and local runtime data</span>
+├── <span class="folder">gui/</span> <span class="comment">— desktop HUD and interface</span>
+│   ├── theme.py <span class="comment">— palette, config, constants and version</span>
+│   ├── style.py <span class="comment">— fonts, blends, chamfers and button styles</span>
+│   ├── hud.py <span class="comment">— central canvas, backdrop, avatar/reactor and waveform</span>
+│   ├── reactor.py <span class="comment">— 3-D reactor rendering</span>
+│   ├── widgets.py <span class="comment">— panels, gauges, log, task and routine rows</span>
+│   ├── window.py <span class="comment">— main window, drawers and content panel</span>
+│   ├── overlays.py <span class="comment">— setup, memory, plugins and audio overlays</span>
+│   ├── providers_panel.py <span class="comment">— ENGINE &amp; PROVIDERS settings</span>
+│   └── metrics.py <span class="comment">— CPU, RAM, GPU and network readings</span>
+├── <span class="folder">agents/</span> <span class="comment">— background-agent instruction files</span>
+│   ├── general.md <span class="comment">— everyday long-running tasks</span>
+│   └── researcher.md <span class="comment">— deep research workflow</span>
+├── <span class="folder">reports/</span> <span class="comment">— generated Markdown task reports (git-ignored)</span>
+├── <span class="folder">providers/</span> <span class="comment">— optional model and speech provider adapters</span>
+│   ├── base.py <span class="comment">— provider interfaces and capabilities</span>
+│   ├── registry.py <span class="comment">— discovers and creates configured providers</span>
+│   ├── schema.py <span class="comment">— tool schemas across model providers</span>
+│   ├── audio.py <span class="comment">— audio rates and formats</span>
+│   ├── llm_openai.py <span class="comment">— OpenAI-compatible chat-completion endpoints</span>
+│   ├── stt_whisper.py <span class="comment">— Whisper speech recognition / transcription API</span>
+│   ├── tts_piper.py <span class="comment">— local Piper neural speech</span>
+│   ├── tts_system.py <span class="comment">— Windows, macOS and Linux system voices</span>
+│   ├── tts_elevenlabs.py <span class="comment">— ElevenLabs speech output</span>
+│   ├── engine_pipeline.py <span class="comment">— STT → LLM → TTS pipeline</span>
+│   ├── _tests.py <span class="comment">— provider tests</span>
+│   └── voices/ <span class="comment">— Piper voices downloaded when needed</span>
+├── <span class="folder">plugins/</span> <span class="comment">— optional skills that extend assistant features</span>
+│   ├── _template.py <span class="comment">— starter template for a new plugin</span>
+│   ├── _whatsapp_core.py <span class="comment">— shared WhatsApp driver</span>
+│   ├── whatsapp_call.py <span class="comment">— WhatsApp voice/video calls</span>
+│   ├── whatsapp_guard.py <span class="comment">— incoming WhatsApp call handling</span>
+│   ├── telegram_remote.py <span class="comment">— remote control through Telegram</span>
+│   ├── chat_takeover.py <span class="comment">— read and reply to an on-screen chat</span>
+│   ├── screen_agent.py <span class="comment">— screen-based step-by-step assistance</span>
+│   ├── gmail_control.py <span class="comment">— Gmail search, reading, drafting and sending</span>
+│   ├── calendar_control.py <span class="comment">— calendar events</span>
+│   ├── obsidian_vault.py <span class="comment">— Obsidian notes</span>
+│   ├── document_review.py <span class="comment">— document review</span>
+│   ├── excel_writer.py <span class="comment">— spreadsheet output</span>
+│   ├── code_helper.py <span class="comment">— small-program coding assistance</span>
+│   ├── dev_agent.py <span class="comment">— multi-file project work</span>
+│   ├── image_generator.py <span class="comment">— image generation</span>
+│   ├── upload_video.py <span class="comment">— YouTube video upload</span>
+│   ├── youtube_video.py <span class="comment">— YouTube search and transcripts</span>
+│   ├── printer_control.py <span class="comment">— 3D-printer control over MQTT</span>
+│   ├── home_assistant.py <span class="comment">— smart-home integrations</span>
+│   ├── game_updater.py <span class="comment">— game launcher updates / installs</span>
+│   ├── flight_finder.py <span class="comment">— flight search</span>
+│   ├── shopping_list.py <span class="comment">— shopping list</span>
+│   ├── pomodoro.py <span class="comment">— Pomodoro timer</span>
+│   ├── water_reminder.py <span class="comment">— hydration reminders</span>
+│   ├── quiz.py <span class="comment">— spoken quizzes</span>
+│   ├── spaced_repetition.py <span class="comment">— flashcard review</span>
+│   ├── calorie_counter.py <span class="comment">— food recognition / calorie logging</span>
+│   └── pushup_counter.py <span class="comment">— webcam push-up counting</span>
+├── <span class="folder">actions/</span> <span class="comment">— built-in computer and system actions</span>
+│   ├── web_search.py <span class="comment">— Gemini / DuckDuckGo search modes</span>
+│   ├── screen_processor.py <span class="comment">— screen and webcam capture</span>
+│   ├── background_tasks.py <span class="comment">— start, check, steer, finish and cancel tasks</span>
+│   ├── routines.py <span class="comment">— routines and quiet hours</span>
+│   ├── background_monitor.py <span class="comment">— scheduled topic monitoring</span>
+│   ├── proactive.py <span class="comment">— context-aware check-ins</span>
+│   ├── reminder.py <span class="comment">— OS-native reminders</span>
+│   ├── system_monitor.py <span class="comment">— CPU, RAM, GPU and temperature telemetry</span>
+│   ├── computer_settings.py <span class="comment">— volume, brightness, Wi-Fi and power settings</span>
+│   ├── computer_control.py <span class="comment">— keyboard, mouse and window controls</span>
+│   ├── open_app.py <span class="comment">— application launcher</span>
+│   ├── browser_control.py <span class="comment">— browser navigation and control</span>
+│   ├── file_controller.py <span class="comment">— file-system operations</span>
+│   ├── file_processor.py <span class="comment">— document reading and summarization</span>
+│   ├── send_message.py <span class="comment">— messaging integrations</span>
+│   ├── weather_report.py <span class="comment">— live weather data</span>
+│   ├── video_player.py <span class="comment">— HUD video playback</span>
+│   └── desktop.py <span class="comment">— desktop and taskbar controls</span>
+├── <span class="folder">memory/</span> <span class="comment">— saved memory, settings and task state</span>
+│   ├── memory_manager.py <span class="comment">— load/save persistent memory</span>
+│   ├── config_manager.py <span class="comment">— manages API key and assistant settings</span>
+│   ├── long_term.json <span class="comment">— persistent facts (created locally)</span>
+│   ├── routines.json <span class="comment">— routines and quiet hours (local)</span>
+│   └── tasks/ <span class="comment">— task checkpoints and saved pages (local)</span>
+├── <span class="folder">dashboard/</span> <span class="comment">— phone dashboard and pairing</span>
+│   ├── server.py <span class="comment">— FastAPI / Uvicorn dashboard server</span>
+│   └── static/ <span class="comment">— phone dashboard page and login screen</span>
+├── <span class="folder">core/</span> <span class="comment">— task, research, routine and shared runtime logic</span>
+│   ├── tasks/ <span class="comment">— background-task engine</span>
+│   │   ├── engine.py <span class="comment">— queue, workers, budgets and checkpoints</span>
+│   │   ├── research.py <span class="comment">— staged deep-research workflow</span>
+│   │   ├── agents.py <span class="comment">— loads agents/*.md definitions</span>
+│   │   ├── tools.py <span class="comment">— permitted background-agent tools</span>
+│   │   ├── web.py <span class="comment">— guarded web-page fetching</span>
+│   │   ├── brain.py <span class="comment">— model turn and tool orchestration</span>
+│   │   ├── store.py <span class="comment">— atomic JSON task storage</span>
+│   │   └── desktop.py <span class="comment">— announces completed tasks</span>
+│   ├── routines/ <span class="comment">— routine scheduling engine</span>
+│   │   ├── rules.py <span class="comment">— calculates next scheduled time</span>
+│   │   ├── engine.py <span class="comment">— triggers, late runs and quiet hours</span>
+│   │   └── desktop.py <span class="comment">— built-in routines and settings migration</span>
+│   ├── outcome.py <span class="comment">— verified tool outcomes and untrusted-content wrapper</span>
+│   ├── appidentity.py <span class="comment">— identifies running applications and processes</span>
+│   ├── lazyimport.py <span class="comment">— loads heavy optional imports only when needed</span>
+│   ├── platform_support.py <span class="comment">— OS capabilities and permission checks</span>
+│   ├── gemini.py <span class="comment">— Gemini calls, model fallback and timeouts</span>
+│   ├── prompt.txt <span class="comment">— assistant prompt text</span>
+│   ├── avatar.py <span class="comment">— avatar rendering</span>
+│   ├── avatar_mesh.py <span class="comment">— avatar head geometry</span>
+│   ├── face_model.obj <span class="comment">— MediaPipe face mesh asset</span>
+│   ├── viseme.py <span class="comment">— speech timing to mouth shapes</span>
+│   ├── echo.py <span class="comment">— self-echo detection</span>
+│   ├── hotkey.py <span class="comment">— push-to-talk hotkey</span>
+│   ├── undo.py <span class="comment">— reversible action history</span>
+│   ├── confirm.py <span class="comment">— confirmation gate for irreversible actions</span>
+│   ├── audio_devices.py <span class="comment">— microphone and speaker selection</span>
+│   ├── plugin_loader.py <span class="comment">— plugin discovery and validation</span>
+│   ├── action_loader.py <span class="comment">— built-in action discovery</span>
+│   └── wake_word.py <span class="comment">— optional local Hey Jarvis detector</span>
+└── <span class="folder">config/</span> <span class="comment">— local configuration and certificates</span>
+    ├── api_keys.json <span class="comment">— locally stored API key and assistant preferences (git-ignored)</span>
+    └── certs/ <span class="comment">— locally generated dashboard TLS files (git-ignored)</span></div>
+      <div class="mark-notice">The repository tree is documentation, not a live file browser. Files such as local JSON data, downloaded voices, reports and certificates may be created only after running the application.</div>
+     </div>
+    </section>
+
+    <section>
+     <div class="mark-sec-head">
+      <div>
+       <div class="mark-kicker">Setup &amp; security</div>
+       <h2>Important Notes</h2>
+       <p class="mark-sub">Read these before configuring the actual desktop assistant. This website does not connect to or operate MARK LVII.</p>
+      </div>
+     </div>
+     <div class="mark-accordion" id="markAccordion">
+      <article class="mark-acc-item open">
+       <button type="button" class="mark-acc-toggle" aria-expanded="true">Python environment setup <span class="mark-chev">⌄</span></button>
+       <div class="mark-acc-content">Use Python 3.11, 3.12 or 3.13. Run the README Quick Start from the cloned repository. <code>python setup.py</code> checks the interpreter and installs dependencies for the current operating system. If your machine has multiple Python versions, ensure the <code>python</code> command points to a supported version.</div>
+      </article>
+      <article class="mark-acc-item">
+       <button type="button" class="mark-acc-toggle" aria-expanded="false">Gemini API key configuration <span class="mark-chev">⌄</span></button>
+       <div class="mark-acc-content">MARK LVII uses Gemini Live as its default voice engine. A Gemini API key is needed when you choose the Gemini engine; a fully local engine does not need one. The README says the key is entered on first launch and stored locally in <code>config/api_keys.json</code>. This file is plaintext, so treat it like a password file. Never put a real key in this HTML, JavaScript, a public repository, screenshots or browser storage. If exposed, revoke it and create a replacement.
+        <div class="mark-actions" style="margin:12px 0 4px">
+         <a class="btn btn-sm" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">↗ Get Gemini API Key · Google AI Studio</a>
+         <a class="btn btn-outline btn-sm" href="https://ai.google.dev/gemini-api/docs/api-key" target="_blank" rel="noopener noreferrer">API Key Safety Guide</a>
+        </div>
+        <p style="font-size:11px;color:var(--muted)">The button opens Google's API Keys page directly. Follow Google's account eligibility and age requirements; do not share your key with anyone.</p>
+       </div>
+      </article>
+      <article class="mark-acc-item">
+       <button type="button" class="mark-acc-toggle" aria-expanded="false">Local AI configuration <span class="mark-chev">⌄</span></button>
+       <div class="mark-acc-content">Open MARK LVII's ENGINE &amp; PROVIDERS settings and configure a local endpoint such as Ollama, LM Studio, llama.cpp or vLLM. The README describes a fully local setup without an API key or account. Optional local speech recognition uses Whisper; optional local speech output uses Piper. Local mode has trade-offs versus Gemini Live, including additional recognition / generation / synthesis latency and fewer Live-specific behaviors.</div>
+      </article>
+      <article class="mark-acc-item">
+       <button type="button" class="mark-acc-toggle" aria-expanded="false">Microphone and speaker permissions <span class="mark-chev">⌄</span></button>
+       <div class="mark-acc-content">A microphone is required for voice input and speakers for spoken replies. Select the intended devices in the assistant's audio-device panel and test them. On macOS, grant Accessibility and Screen Recording permissions for the relevant computer-control and visual features.</div>
+      </article>
+      <article class="mark-acc-item">
+       <button type="button" class="mark-acc-toggle" aria-expanded="false">Installation troubleshooting <span class="mark-chev">⌄</span></button>
+       <div class="mark-acc-content">If an OS-specific <code>ModuleNotFoundError</code> appears, the README suggests installing the named missing module with pip. The optional wake-word engine is installed from the app's WAKE WORD settings. On Linux, X11 supports the full set of desktop interactions; Wayland restricts typing, clicking, screen capture and raising other windows. Voice, memory, files, web and app launching are described as unaffected. On macOS, missing OS permissions can prevent computer-control and screen-vision actions.</div>
+      </article>
+      <article class="mark-acc-item">
+       <button type="button" class="mark-acc-toggle" aria-expanded="false">Security and privacy <span class="mark-chev">⌄</span></button>
+       <div class="mark-acc-content">The README states there is no MARK server, telemetry or account. Gemini Live sends voice to Google's service while that session is open. A local engine can keep audio, transcript and model processing on the machine, depending on the chosen configuration. API credentials are stored in plaintext locally, so protect the computer account and config files. The repository license is Creative Commons BY-NC 4.0: personal and non-commercial use only. Respect attribution and obtain permission / appropriate licensing before commercial use.</div>
+      </article>
+     </div>
+    </section>
+   </div>
+  </div>
+
+ </div>
+</div>
+
+<!-- Single Hacking Robot (Appears from One Side Only When Matrix Mode Is ON) -->
+<div id="hackingRobot" class="from-left" aria-hidden="true">
+ <div class="robo-antenna"></div>
+ <div class="robo-head">
+  <span class="robo-eye"></span>
+  <span class="robo-eye"></span>
+ </div>
+ <span class="robo-tag">HACK ROBOT</span>
+</div>
+
+<div id="scrollProgress"></div>
+<div class="background-glow"></div>
+<div class="ambient-orb orb-cyan"></div>
+<div class="ambient-orb orb-pink"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+<canvas id="particles"></canvas>
+<canvas id="matrixRain"></canvas>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<header>
+ <div class="container nav">
+  <a href="#home" class="logo">STARS<span>.</span></a>
+  <nav class="nav-links" id="navLinks">
+   <a href="#home">HOME</a><a href="#about">ABOUT</a>
+   <a href="#skills">SKILLS</a><a href="#projects">PROJECTS</a>
+   <a href="#tools">FUN ZONE</a><a href="#contact">CONTACT</a>
+  </nav>
+  <div class="nav-actions">
+   <button class="user-pill" id="cornerUserBtn" onclick="openUserModal()" title="Click to view or change username">
+    <i class="fas fa-user"></i>
+    <span id="cornerFirstName">User</span>
+   </button>
+   <button class="icon-btn" id="themeBtn" title="Toggle theme"><i class="fas fa-sun"></i></button>
+   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="container hero-grid">
+  <div class="hero-content reveal">
+   <div class="eyebrow">WELCOME TO MY DIGITAL WORLD</div>
+   <h1>HELLO, I'M <span>STARS</span></h1>
+   <h2>I'm a <span class="neon" id="typingRole"></span><span class="neon">|</span></h2>
+   <p class="hero-text">
+    I'm a student and technology enthusiast passionate about web development,
+    programming, creative projects and learning new digital skills.
+    Welcome to my personal portfolio!
+   </p>
+   <div class="hero-buttons">
+    <a href="#projects" class="btn"><i class="fas fa-code"></i> Explore Projects</a>
+    <a href="#contact" class="btn btn-outline"><i class="fas fa-paper-plane"></i> Contact Me</a>
+   </div>
+   <div class="hero-social">
+    <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+    <a href="https://facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+    <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+    <a href="https://youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+   </div>
+  </div>
+  <div class="profile-wrap reveal">
+   <div class="profile">
+      <img src="https://cdn.prod.website-files.com/66eae8f664123b670f5a255f/69f311e1c0eab5edbe97f8ea_aiai.jpg" alt="AI Cyber Security" width="100%">
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="about">
+ <div class="container">
+  <div class="section-title reveal"><h2>ABOUT <span>ME</span></h2><p>Discover my story and interests</p></div>
+  <div class="about-grid">
+   <div class="glass about-card reveal">
+    <h3><i class="fas fa-user-astronaut neon"></i> Who Am I?</h3>
+    <p>I'm a student who loves technology, computers and creative problem-solving. I enjoy learning programming, exploring web design and building useful digital projects. My goal is to keep learning and grow my skills step by step.</p>
+   </div>
+   <div class="glass about-card reveal">
+    <h3><i class="fas fa-id-card neon"></i> Personal Information</h3>
+    <ul class="info-list">
+     <li><i class="fas fa-user"></i> Name: STARS</li>
+     <li><i class="fas fa-graduation-cap"></i> Profession: Student</li>
+     <li><i class="fas fa-map-marker-alt"></i> Location: Bangladesh</li>
+     <li><i class="fas fa-laptop-code"></i> Interests: Technology & Coding</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="stats">
+ <div class="container">
+  <div class="section-title reveal"><h2>MY <span>JOURNEY</span></h2><p>Learning, creating and improving</p></div>
+  <div class="stats-grid">
+   <div class="glass stat-card reveal"><strong class="counter" data-target="10">0</strong><p>Learning Goals</p></div>
+   <div class="glass stat-card reveal"><strong class="counter" data-target="5">0</strong><p>Practice Projects</p></div>
+   <div class="glass stat-card reveal"><strong class="counter" data-target="100">0</strong><p>Percent Curiosity</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="skills">
+ <div class="container">
+  <div class="section-title reveal"><h2>MY <span>SKILLS</span></h2><p>Technologies I'm exploring and practicing</p></div>
+  <div class="skills-grid">
+   <div class="glass skill-card reveal"><div class="skill-icon"><i class="fab fa-html5"></i></div><h3>HTML</h3><p>Building semantic website structures.</p><div class="progress"><span data-width="85%"></span></div></div>
+   <div class="glass skill-card reveal"><div class="skill-icon"><i class="fab fa-css3-alt"></i></div><h3>CSS</h3><p>Responsive layouts and visual design.</p><div class="progress"><span data-width="75%"></span></div></div>
+   <div class="glass skill-card reveal"><div class="skill-icon"><i class="fab fa-js"></i></div><h3>JavaScript</h3><p>Interactive web experiences.</p><div class="progress"><span data-width="55%"></span></div></div>
+   <div class="glass skill-card reveal"><div class="skill-icon"><i class="fab fa-python"></i></div><h3>Python</h3><p>Programming fundamentals and logic.</p><div class="progress"><span data-width="50%"></span></div></div>
+   <div class="glass skill-card reveal"><div class="skill-icon"><i class="fas fa-shield-halved"></i></div><h3>Cybersecurity</h3><p>Online safety and security basics.</p><div class="progress"><span data-width="45%"></span></div></div>
+   <div class="glass skill-card reveal"><div class="skill-icon"><i class="fas fa-terminal"></i></div><h3>Linux</h3><p>Learning command-line fundamentals.</p><div class="progress"><span data-width="40%"></span></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="projects">
+ <div class="container">
+  <div class="section-title reveal"><h2>MY <span>PROJECTS</span></h2><p>A few things I've been building</p></div>
+  <div class="project-grid">
+   <div class="glass project-card reveal"><div class="project-icon"><i class="fas fa-globe"></i></div><h3>Portfolio Website</h3><p>A responsive personal website with animations and interactive features.</p><a href="#home" class="btn">Explore</a></div>
+   <div class="glass project-card reveal"><div class="project-icon"><i class="fas fa-calculator"></i></div><h3>Smart Calculator</h3><p>A simple browser-based calculator for everyday arithmetic.</p><a href="#calculator" class="btn">Try It</a></div>
+   <div class="glass project-card reveal"><div class="project-icon"><i class="fas fa-robot"></i></div><h3>AI Agent</h3><p>Explore, configure and learn MARK LVII AI Agent reference, setup and commands.</p><button type="button" class="btn" onclick="openGameRoom(6,'AI Agent')">Open AI Agent Room</button></div>
+  </div>
+ </div>
+</section>
+
+<section id="tools">
+ <div class="container">
+  <div class="section-title reveal"><h2>INTERACTIVE <span>DASHBOARD & FUN ZONE</span></h2><p>Explore the dashboard, tools, games and experiments</p></div>
+
+  <!-- Upgraded Dashboard Overview Strip -->
+  <div class="dashboard-strip reveal">
+   <div class="dash-pill">
+    <small>CURRENT USER</small>
+    <strong id="dashUserLabel">Guest</strong>
+   </div>
+   <div class="dash-pill">
+    <small>SAVED TASKS</small>
+    <strong id="dashTodoCount">0</strong>
+   </div>
+   <div class="dash-pill">
+    <small>GAMES AVAILABLE</small>
+    <strong>6 Games</strong>
+   </div>
+  </div>
+
+  <div class="tools-grid">
+
+   <!-- Password Strength Checker -->
+   <div class="glass tool-card reveal">
+    <h3><i class="fas fa-shield-halved neon"></i> Password Strength</h3>
+    <p>Type any password to test its strength from Low to High. Nothing is saved or stored here.</p>
+    <div style="position:relative">
+     <input type="password" id="passTestInput" placeholder="Type a password to check strength..." oninput="checkPasswordStrength()" autocomplete="off" aria-label="Password strength input">
+     <button type="button" class="icon-btn" onclick="togglePassVisibility()" aria-label="Show or hide password" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);width:32px;height:32px">
+      <i class="fas fa-eye" id="passEyeIcon"></i>
+     </button>
+    </div>
+    <div class="strength-meter-wrap">
+     <div class="strength-meter-bar" id="strengthBar"></div>
+    </div>
+    <span class="strength-badge" id="strengthLevel">Level: None (0%)</span>
+    <div class="output" id="strengthFeedback">Start typing to see how strong your password is.</div>
+   </div>
+
+   <div class="glass tool-card reveal" id="calculator">
+    <h3><i class="fas fa-calculator neon"></i> Calculator</h3>
+    <p>Perform basic arithmetic calculations.</p>
+    <input type="number" id="num1" placeholder="First number">
+    <select id="calcOperator" aria-label="Operation">
+     <option value="+">Addition (+)</option><option value="-">Subtraction (-)</option>
+     <option value="*">Multiplication (×)</option><option value="/">Division (÷)</option>
+     <option value="%">Remainder (%)</option>
+    </select>
+    <input type="number" id="num2" placeholder="Second number">
+    <button class="btn" onclick="calculate()">Calculate</button>
+    <div class="output" id="calcOutput">Result: 0</div>
+   </div>
+
+   <!-- Dedicated 6-Game Room Launcher -->
+   <div class="glass tool-card reveal" id="games" style="grid-column:1/-1">
+    <h3><i class="fas fa-gamepad neon"></i> Games</h3>
+    <p>Play any of the 6 brain and reflex games in their own dedicated game rooms.</p>
+    <div class="game-lobby-grid">
+     <button type="button" class="lobby-tile" onclick="openGameRoom(0,'Pattern Memory')">
+      <i class="fas fa-grip"></i><strong>1. Pattern Memory</strong><span>Remember glowing tile sequences.</span>
+     </button>
+     <button type="button" class="lobby-tile" onclick="openGameRoom(1,'Cross & Zero vs AI')">
+      <i class="fas fa-xmark"></i><strong>2. Cross & Zero (X / O)</strong><span>Outsmart STARS AI on a spacious board.</span>
+     </button>
+     <button type="button" class="lobby-tile" onclick="openGameRoom(2,'Color Reflex Focus')">
+      <i class="fas fa-palette"></i><strong>3. Color Reflex</strong><span>Match ink colors fast under pressure.</span>
+     </button>
+     <button type="button" class="lobby-tile" onclick="openGameRoom(3,'Number Logic Slider')">
+      <i class="fas fa-puzzle-piece"></i><strong>4. Number Logic Slider</strong><span>Slide 1–15 in order to boost brain logic.</span>
+     </button>
+     <button type="button" class="lobby-tile" onclick="openGameRoom(4,'Boat Race (Tap Speed vs AI)')">
+      <i class="fas fa-ship"></i><strong>5. Boat Race (You vs AI)</strong><span>Straight river, tap speed pad & obstacles.</span>
+     </button>
+     <button type="button" class="lobby-tile" onclick="openGameRoom(5,'Brain Card Match')">
+      <i class="fas fa-brain"></i><strong>6. Brain Card Match</strong><span>Match pairs to boost memory & focus.</span>
+     </button>
+    </div>
+   </div>
+
+   <!-- Live Mini Code Playground (HTML, CSS & JavaScript Live Preview) -->
+   <div class="glass tool-card reveal">
+    <h3><i class="fas fa-code neon"></i> Live Mini Code Playground</h3>
+    <p>Write HTML, CSS and JavaScript and see the live preview below.</p>
+    <textarea id="playgroundCode" rows="6" spellcheck="false">&lt;style&gt;
+  .demo { font-family: sans-serif; text-align: center; padding: 16px; }
+  .badge { display: inline-block; padding: 7px 14px; border-radius: 999px; background: #0f172a; color: #38bdf8; font-weight: 700; }
+&lt;/style&gt;
+&lt;div class="demo"&gt;
+  &lt;span class="badge"&gt;STARS LIVE PLAYGROUND&lt;/span&gt;
+  &lt;p id="msg"&gt;HTML + CSS + JS live output ready!&lt;/p&gt;
+&lt;/div&gt;
+&lt;script&gt;
+  document.getElementById("msg").style.color = "#0284c7";
+&lt;/script&gt;</textarea>
+    <div class="tool-actions">
+     <button type="button" class="btn btn-sm" onclick="runPlayground()"><i class="fas fa-play"></i> Run Preview</button>
+     <button type="button" class="btn btn-outline btn-sm" onclick="clearPlayground()">Clear</button>
+    </div>
+    <iframe id="playgroundFrame" class="playground-preview" sandbox="allow-scripts" title="Live Mini Code Preview"></iframe>
+   </div>
+
+   <!-- Kali Linux Terminal (Placed right below Live Mini Code Playground) -->
+   <div class="glass tool-card reveal">
+    <h3><i class="fas fa-terminal neon"></i> Kali Linux Terminal</h3>
+    <p>Practice Kali Linux commands, files, network checks &amp; math in your browser sandbox.</p>
+    <div class="terminal">
+     <div class="terminal-output" id="terminalOutput">kali@stars-kali:~$ Kali Linux Terminal Ready
+Type 'help' to see available commands.</div>
+     <div class="terminal-input-row">
+      <input id="terminalInput" placeholder="Type command (e.g. help, ls, uname -a, whoami, calc 12*8)..." onkeydown="handleTerminalKey(event)">
+      <button onclick="runTerminal()">Run</button>
+     </div>
+    </div>
+   </div>
+
+   <!-- Interactive Cyber Matrix / Hacker Rain Mode -->
+   <div class="glass tool-card reveal" style="grid-column:1/-1">
+    <h3><i class="fas fa-biohazard neon"></i> Interactive Cyber Matrix / Hacker Rain Mode</h3>
+    <div class="matrix-banner-box">
+     <div>
+      <strong>Matrix Digital Rain</strong>
+      <p style="margin:2px 0 0;font-size:12px;color:var(--muted)">Toggle falling cyber code rain across the background.</p>
+     </div>
+     <button type="button" class="btn btn-sm" id="matrixToggleBtn" onclick="toggleMatrixRain()">
+      <i class="fas fa-power-off"></i> <span id="matrixBtnLabel">Turn Matrix ON</span>
+     </button>
+    </div>
+   </div>
+
+   <div class="glass tool-card reveal">
+    <h3><i class="fas fa-keyboard neon"></i> Typing Speed Test</h3>
+    <p id="typingText">Technology makes it possible to create amazing things. Keep learning and practicing every day.</p>
+    <textarea id="typingInput" rows="3" placeholder="Start typing the sentence here..." disabled></textarea>
+    <div class="tool-actions">
+     <button class="btn" onclick="startTyping()">Start Test</button>
+     <button class="btn btn-outline" onclick="resetTyping()">Reset</button>
+    </div>
+    <div class="output" id="typingResult">Ready for a 30-second test.</div>
+   </div>
+
+   <div class="glass tool-card reveal">
+    <h3><i class="fas fa-qrcode neon"></i> QR Code Generator</h3>
+    <p>Create a QR code from a website link or text.</p>
+    <input id="qrInput" placeholder="Enter a URL or text">
+    <button class="btn" onclick="makeQR()">Create QR Code</button>
+    <div id="qrBox"></div>
+   </div>
+
+   <!-- STARS Smart Assistant with Isolated In-Memory Session Gemini API Key & Auto Model Detection -->
+   <div class="glass tool-card reveal">
+    <h3><i class="fas fa-robot neon"></i> STARS Smart Assistant</h3>
+    <div class="gemini-bar">
+     <span><strong>Engine:</strong> <span id="assistantModeLabel" style="color:var(--blue)">Local Mode</span></span>
+     <button type="button" class="btn btn-outline btn-sm" id="geminiToggleBtn" onclick="toggleGeminiMode()">
+      <i class="fas fa-key"></i> Gemini AI Mode: OFF
+     </button>
+    </div>
+    <div class="gemini-key-wrap" id="geminiKeyPanel">
+     <label for="geminiApiKeyInput" style="font-size:11px;color:var(--muted);display:block;margin-bottom:4px">
+      Enter your personal Gemini API Key (kept only in your active browser memory for this session; never saved to storage or files)
+     </label>
+     <div class="gemini-key-row">
+      <input type="password" id="geminiApiKeyInput" placeholder="Paste your Gemini API key..." autocomplete="off" spellcheck="false">
+      <button type="button" class="btn btn-sm" onclick="saveSessionGeminiKey()">Use Key</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="clearSessionGeminiKey()" title="Clear key from memory">Clear</button>
+     </div>
+     <div id="geminiKeyStatus" style="font-size:11px;color:var(--muted);margin-top:6px">No session key active — using Local Mode.</div>
+    </div>
+    <div class="chat-box" id="chatBox"><div class="chat-msg bot">Hello! I'm STARS Smart Assistant. Ask me about HTML, CSS, JavaScript, Python, cybersecurity, study tips, or turn on Gemini AI Mode with your own key.</div></div>
+    <div class="chat-input-row">
+     <input id="chatInput" placeholder="Ask anything..." onkeydown="if(event.key==='Enter')sendChat()">
+     <button class="btn" onclick="sendChat()" aria-label="Send"><i class="fas fa-paper-plane"></i></button>
+    </div>
+   </div>
+
+   <div class="glass tool-card reveal">
+    <h3><i class="fas fa-clipboard-question neon"></i> Technology Quiz</h3>
+    <p id="quizQuestion">Question 1: What does HTML stand for?</p>
+    <select id="quizAnswer">
+     <option value="">Choose your answer</option>
+     <option value="a">HyperText Markup Language</option>
+     <option value="b">HighText Machine Language</option>
+     <option value="c">Hyper Tool Multi Language</option>
+    </select>
+    <div class="tool-actions">
+     <button class="btn" onclick="checkQuiz()">Check Answer</button>
+     <button class="btn btn-outline" onclick="nextQuiz()">Next</button>
+    </div>
+    <div class="output" id="quizResult">Choose an answer to begin.</div>
+   </div>
+
+   <div class="glass tool-card reveal">
+    <h3><i class="fas fa-list-check neon"></i> To-do List</h3>
+    <p>Add tasks and save them in this browser.</p>
+    <div class="chat-input-row">
+     <input id="todoInput" placeholder="Write a task..." onkeydown="if(event.key==='Enter')addTodo()">
+     <button class="btn" onclick="addTodo()">Add</button>
+    </div>
+    <ul id="todoList" style="list-style:none;margin-top:12px"></ul>
+   </div>
+
+   <div class="glass tool-card reveal">
+    <h3><i class="fas fa-note-sticky neon"></i> Personal Notes</h3>
+    <p>Your notes are saved locally in this browser.</p>
+    <textarea id="notesInput" rows="5" placeholder="Write your ideas here..."></textarea>
+    <div class="tool-actions">
+     <button class="btn" onclick="saveNotes()">Save Notes</button>
+     <button class="btn btn-outline" onclick="clearNotes()">Clear</button>
+    </div>
+    <div class="output" id="notesStatus">Your notes stay on this device.</div>
+   </div>
+
+   <div class="glass tool-card reveal">
+    <h3><i class="fas fa-stopwatch neon"></i> Stopwatch</h3>
+    <p>Use this timer for practice and study sessions.</p>
+    <div id="stopwatchDisplay" style="font:700 35px 'Orbitron';color:var(--blue);text-align:center;padding:20px">00:00.0</div>
+    <div class="tool-actions">
+     <button class="btn" onclick="startStopwatch()">Start</button>
+     <button class="btn btn-outline" onclick="pauseStopwatch()">Pause</button>
+     <button class="btn btn-outline" onclick="resetStopwatch()">Reset</button>
+    </div>
+   </div>
+
+   <!-- Extra Feature: Animated Focus Breath Pulse -->
+   <div class="glass tool-card reveal">
+    <h3><i class="fas fa-spa neon"></i> Focus Breath Pulse</h3>
+    <p>Follow the glowing circle to calm your mind and boost concentration before studying or gaming.</p>
+    <div class="breath-circle" id="breathCircle">Ready</div>
+    <div class="tool-actions" style="justify-content:center">
+     <button class="btn btn-sm" onclick="toggleBreathGuide()" id="breathBtn">Start Focus Guide</button>
+    </div>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="container">
+  <div class="section-title reveal"><h2>CONTACT <span>ME</span></h2><p>Let's connect and share ideas</p></div>
+  <div class="contact-grid">
+   <div class="glass contact-card reveal">
+    <h3>Let's Connect</h3>
+    <p><i class="fas fa-envelope neon"></i> Email: yourname@example.com</p>
+    <p><i class="fas fa-map-marker-alt neon"></i> Bangladesh</p>
+    <p><i class="fas fa-laptop-code neon"></i> Student & Technology Enthusiast</p>
+    <p>Have a question, suggestion or project idea? Send me a message.</p>
+   </div>
+   <form class="glass contact-card reveal" id="contactForm">
+    <h3>Send a Message</h3>
+    <input type="text" id="contactName" placeholder="Your name" required>
+    <input type="email" id="contactEmail" placeholder="Your email" required>
+    <textarea id="contactMessage" placeholder="Your message..." required></textarea>
+    <button class="btn" type="submit">Send Message <i class="fas fa-paper-plane"></i></button>
+    <p id="contactStatus" aria-live="polite"></p>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container">
+  <p>© <span id="year"></span> <span>STARS</span> | Built with passion and code.</p>
+  <p style="font-size:12px;margin-top:8px">Keep Learning • Keep Building • Stay Curious</p>
+ </div>
+</footer>
+
+<button id="topBtn" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+
+<script>
+// Utility: small notification
+function toast(message){
+ const el=document.getElementById("toast");
+ el.textContent=message;
+ el.classList.add("show");
+ clearTimeout(toast.timer);
+ toast.timer=setTimeout(()=>el.classList.remove("show"),2200);
+}
+
+/* =========================================================
+   USERNAME GATE (LOCAL BROWSER STORAGE ONLY, NO DATABASE),
+   5-SECOND WELCOME BANNER & FALLING CELEBRATION
+========================================================= */
+const LOCAL_USER_KEY = "stars_browser_username";
+let sessionUsername = "";
+try {
+ sessionUsername = localStorage.getItem(LOCAL_USER_KEY) || "";
+} catch (e) {
+ sessionUsername = "";
+}
+let welcomeBannerTimer = null;
+
+function persistBrowserUsername(val){
+ try {
+  if(val){
+   localStorage.setItem(LOCAL_USER_KEY, val);
+  } else {
+   localStorage.removeItem(LOCAL_USER_KEY);
+  }
+ } catch (e) {}
+}
+
+function getFirstName(fullUsername){
+ const clean = (fullUsername || "User").trim();
+ return clean.split(/\s+/)[0] || "User";
+}
+
+function updateCornerUsername(){
+ const label = sessionUsername ? getFirstName(sessionUsername) : "User";
+ document.getElementById("cornerFirstName").textContent = label;
+ document.getElementById("modalCurrentUsername").textContent = sessionUsername || "Not set";
+ const dashUser = document.getElementById("dashUserLabel");
+ if(dashUser) dashUser.textContent = sessionUsername || "Guest";
+}
+
+function initUsernameGate(){
+ updateCornerUsername();
+ if(sessionUsername){
+  document.getElementById("entryGate").classList.add("hidden");
+ } else {
+  document.getElementById("readyStep").classList.remove("active");
+  document.getElementById("usernameStep").style.display = "block";
+  document.getElementById("gateUsernameInput").value = "";
+  document.getElementById("gateError").textContent = "";
+  document.getElementById("entryGate").classList.remove("hidden");
+ }
+}
+
+function triggerTopWelcomeBanner(username){
+ const banner = document.getElementById("welcomeBanner");
+ const textEl = document.getElementById("welcomeBannerText");
+ textEl.textContent = `Welcome ${username}!`;
+ banner.classList.add("show");
+ clearTimeout(welcomeBannerTimer);
+ welcomeBannerTimer = setTimeout(()=>{
+  banner.classList.remove("show");
+ }, 5000);
+}
+
+function triggerFallingCongratulation(username){
+ const layer = document.getElementById("celebrationLayer");
+ const badges = [
+  `🎉 Congrats ${username}!`,
+  "✨ Welcome!",
+  "🌟 STARS",
+  "🎊 Awesome!",
+  "💫 ★",
+  "🎈 Bravo!"
+ ];
+ const colors = ["#00d4ff","#ff4ecd","#64ffb0","#ffd166","#c084fc"];
+ const count = 26;
+
+ for(let i = 0; i < count; i++){
+  const item = document.createElement("div");
+  item.className = "falling-item";
+  item.textContent = badges[i % badges.length];
+  item.style.left = Math.random() * 92 + "vw";
+  item.style.fontSize = (13 + Math.random() * 9) + "px";
+  item.style.color = colors[i % colors.length];
+  const duration = 2.6 + Math.random() * 2.2;
+  const delay = Math.random() * 0.9;
+  item.style.animationDuration = duration + "s";
+  item.style.animationDelay = delay + "s";
+  layer.appendChild(item);
+
+  setTimeout(()=>{ item.remove(); }, (duration + delay + 0.3) * 1000);
+ }
+}
+
+function celebrateNewUsername(username){
+ triggerFallingCongratulation(username);
+ triggerTopWelcomeBanner(username);
+}
+
+function submitGateUsername(){
+ const input = document.getElementById("gateUsernameInput");
+ const err = document.getElementById("gateError");
+ const val = input.value.trim();
+ if(!val){
+  err.textContent = "Please enter a username first.";
+  input.focus();
+  return;
+ }
+ err.textContent = "";
+ sessionUsername = val;
+ persistBrowserUsername(sessionUsername);
+ updateCornerUsername();
+
+ const box = document.getElementById("gateBox");
+ box.classList.add("spin-out");
+ setTimeout(()=>{
+  document.getElementById("usernameStep").style.display = "none";
+  document.getElementById("gatePreviewName").textContent = sessionUsername;
+  document.getElementById("readyStep").classList.add("active");
+  box.classList.remove("spin-out");
+  box.classList.add("spin-in");
+  setTimeout(()=>box.classList.remove("spin-in"), 680);
+ }, 360);
+}
+
+function backToUsernameInput(){
+ const box = document.getElementById("gateBox");
+ box.classList.add("spin-out");
+ setTimeout(()=>{
+  document.getElementById("readyStep").classList.remove("active");
+  document.getElementById("usernameStep").style.display = "block";
+  document.getElementById("gateUsernameInput").value = sessionUsername;
+  box.classList.remove("spin-out");
+  box.classList.add("spin-in");
+  document.getElementById("gateUsernameInput").focus();
+  setTimeout(()=>box.classList.remove("spin-in"), 680);
+ }, 360);
+}
+
+function continueToWebsite(){
+ if(!sessionUsername)return;
+ persistBrowserUsername(sessionUsername);
+ document.getElementById("entryGate").classList.add("hidden");
+ celebrateNewUsername(sessionUsername);
+}
+
+function openUserModal(){
+ updateCornerUsername();
+ document.getElementById("newUsernameInput").value = "";
+ document.getElementById("userModal").classList.add("open");
+ setTimeout(()=>document.getElementById("newUsernameInput").focus(), 80);
+}
+
+function closeUserModal(){
+ document.getElementById("userModal").classList.remove("open");
+}
+
+function confirmUsernameChange(){
+ const input = document.getElementById("newUsernameInput");
+ const nextName = input.value.trim();
+ if(!nextName){
+  toast("Please enter a new username.");
+  input.focus();
+  return;
+ }
+ sessionUsername = nextName;
+ persistBrowserUsername(sessionUsername);
+ updateCornerUsername();
+ closeUserModal();
+ celebrateNewUsername(sessionUsername);
+ toast(`Username updated to ${sessionUsername}`);
+}
+
+function signOutToIntro(){
+ sessionUsername = "";
+ persistBrowserUsername("");
+ clearSessionGeminiKey();
+ closeUserModal();
+ closeGameRoom();
+ updateCornerUsername();
+ window.scrollTo({top: 0, behavior: "auto"});
+ document.getElementById("readyStep").classList.remove("active");
+ document.getElementById("usernameStep").style.display = "block";
+ document.getElementById("gateUsernameInput").value = "";
+ document.getElementById("gateError").textContent = "";
+ const gate = document.getElementById("entryGate");
+ const box = document.getElementById("gateBox");
+ gate.classList.remove("hidden");
+ box.classList.remove("spin-out");
+ box.classList.add("spin-in");
+ setTimeout(()=>{
+  box.classList.remove("spin-in");
+  document.getElementById("gateUsernameInput").focus();
+ }, 400);
+ toast("Signed out to username intro");
+}
+
+document.getElementById("userModal").addEventListener("click", (e)=>{
+ if(e.target.id === "userModal")closeUserModal();
+});
+
+initUsernameGate();
+
+// Navigation
+const navLinks=document.getElementById("navLinks");
+document.getElementById("menuBtn").addEventListener("click",()=>navLinks.classList.toggle("open"));
+document.querySelectorAll(".nav-links a").forEach(a=>a.addEventListener("click",()=>navLinks.classList.remove("open")));
+
+// Theme
+const savedTheme=localStorage.getItem("stars-theme");
+if(savedTheme==="light")document.body.classList.add("light");
+function updateThemeIcon(){
+ document.getElementById("themeBtn").innerHTML=document.body.classList.contains("light")
+ ?'<i class="fas fa-moon"></i>':'<i class="fas fa-sun"></i>';
+}
+updateThemeIcon();
+document.getElementById("themeBtn").addEventListener("click",()=>{
+ document.body.classList.toggle("light");
+ localStorage.setItem("stars-theme",document.body.classList.contains("light")?"light":"dark");
+ updateThemeIcon();
+});
+
+// Typing effect
+const roles=["Student","Web Developer","Tech Enthusiast","Future Programmer","Creative Learner"];
+let roleIndex=0,charIndex=0,deleting=false;
+function typeRole(){
+ const el=document.getElementById("typingRole");
+ const word=roles[roleIndex];
+ el.textContent=word.substring(0,charIndex);
+ if(!deleting&&charIndex<word.length)charIndex++;
+ else if(deleting&&charIndex>0)charIndex--;
+ else if(!deleting){deleting=true;setTimeout(typeRole,1000);return}
+ else{deleting=false;roleIndex=(roleIndex+1)%roles.length}
+ setTimeout(typeRole,deleting?50:100);
+}
+typeRole();
+
+// Reveal on scroll
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("show");
+   entry.target.querySelectorAll(".progress span").forEach(bar=>bar.style.width=bar.dataset.width);
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+// Scroll progress and top button
+window.addEventListener("scroll",()=>{
+ const scrollable=document.documentElement.scrollHeight-window.innerHeight;
+ document.getElementById("scrollProgress").style.width=(scrollable>0?(window.scrollY/scrollable)*100:0)+"%";
+ document.getElementById("topBtn").style.display=window.scrollY>350?"block":"none";
+});
+
+// Cursor glow
+const cursorGlow=document.getElementById("cursorGlow");
+window.addEventListener("pointermove",e=>{
+ cursorGlow.style.left=e.clientX+"px";
+ cursorGlow.style.top=e.clientY+"px";
+});
+
+// Animated counters
+const counterObserver=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   const el=entry.target,target=Number(el.dataset.target);
+   let current=0;
+   const step=Math.max(1,Math.ceil(target/50));
+   const timer=setInterval(()=>{
+    current=Math.min(target,current+step);
+    el.textContent=current+(target===100?"%":"+");
+    if(current>=target)clearInterval(timer);
+   },25);
+   counterObserver.unobserve(el);
+  }
+ });
+},{threshold:.6});
+document.querySelectorAll(".counter").forEach(el=>counterObserver.observe(el));
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+/* =========================================================
+   PASSWORD STRENGTH CHECKER (NOTHING SAVED OR STORED)
+========================================================= */
+function togglePassVisibility(){
+ const inp = document.getElementById("passTestInput");
+ const icon = document.getElementById("passEyeIcon");
+ const show = inp.type === "password";
+ inp.type = show ? "text" : "password";
+ icon.className = show ? "fas fa-eye-slash" : "fas fa-eye";
+}
+
+function checkPasswordStrength(){
+ const pwd = document.getElementById("passTestInput").value;
+ const bar = document.getElementById("strengthBar");
+ const badge = document.getElementById("strengthLevel");
+ const out = document.getElementById("strengthFeedback");
+
+ if(!pwd){
+  bar.style.width = "0%";
+  bar.style.background = "transparent";
+  bar.style.boxShadow = "none";
+  badge.textContent = "Level: None (0%)";
+  badge.style.color = "var(--blue)";
+  out.textContent = "Start typing to see how strong your password is.";
+  return;
+ }
+
+ let score = 0;
+ const tips = [];
+ if(pwd.length >= 8) score += 20; else tips.push("8+ characters");
+ if(pwd.length >= 12) score += 20; else tips.push("12+ chars for extra safety");
+ if(/[a-z]/.test(pwd) && /[A-Z]/.test(pwd)) score += 20; else tips.push("mix UPPER & lower case");
+ if(/\d/.test(pwd)) score += 20; else tips.push("add a number");
+ if(/[^A-Za-z0-9]/.test(pwd)) score += 20; else tips.push("add a symbol (!@#$%)");
+
+ score = Math.min(100, score);
+ bar.style.width = score + "%";
+
+ let levelLabel = "Very Low";
+ let color = "#ff4d6d";
+ if(score >= 80){
+  levelLabel = "High Level (Very Strong)";
+  color = "#64ffb0";
+ } else if(score >= 60){
+  levelLabel = "Medium-High (Strong)";
+  color = "#00d4ff";
+ } else if(score >= 40){
+  levelLabel = "Medium (Fair)";
+  color = "#ffd166";
+ } else if(score >= 20){
+  levelLabel = "Low Level (Weak)";
+  color = "#ff8c42";
+ }
+
+ bar.style.background = `linear-gradient(90deg, ${color}, var(--purple))`;
+ bar.style.boxShadow = `0 0 14px ${color}`;
+ badge.textContent = `Level: ${levelLabel} — ${score}%`;
+ badge.style.color = color;
+
+ out.textContent = tips.length
+  ? `Tip to boost strength: ${tips.join(", ")}. (Not stored anywhere)`
+  : "Excellent! Strong, balanced password. (Not stored anywhere)";
+}
+
+// Calculator
+function calculate(){
+ const first=document.getElementById("num1").value;
+ const second=document.getElementById("num2").value;
+ const a=Number(first),b=Number(second);
+ const op=document.getElementById("calcOperator").value;
+ if(first===""||second==="")return document.getElementById("calcOutput").textContent="Enter both numbers.";
+ let result;
+ if(op==="+")result=a+b;
+ if(op==="-")result=a-b;
+ if(op==="*")result=a*b;
+ if(op==="/")result=b===0?"Cannot divide by zero":a/b;
+ if(op==="%")result=b===0?"Cannot divide by zero":a%b;
+ document.getElementById("calcOutput").textContent="Result: "+result;
+}
+
+/* =========================================================
+   LIVE MINI CODE PLAYGROUND & MATRIX RAIN (WITH SINGLE SIDE ROBOT)
+========================================================= */
+function runPlayground(){
+ const code = document.getElementById("playgroundCode").value;
+ const frame = document.getElementById("playgroundFrame");
+ frame.srcdoc = code;
+}
+function clearPlayground(){
+ document.getElementById("playgroundCode").value = "";
+ document.getElementById("playgroundFrame").srcdoc = "";
+}
+runPlayground();
+
+// Matrix / Hacker Rain Canvas + Single Hacking Robot From One Side
+const mCanvas = document.getElementById("matrixRain");
+const mCtx = mCanvas.getContext("2d");
+const hackingRobotEl = document.getElementById("hackingRobot");
+const robotSides = ["from-left", "from-right", "from-bottom"];
+let matrixOn = false, matrixDrops = [], matrixFontSize = 15, matrixTimer = null, robotHideTimer = null;
+
+function setupMatrixCanvas(){
+ mCanvas.width = window.innerWidth;
+ mCanvas.height = window.innerHeight;
+ const cols = Math.floor(mCanvas.width / matrixFontSize);
+ matrixDrops = Array.from({length: cols}, ()=> Math.floor(Math.random() * -30));
+}
+
+function drawMatrixFrame(){
+ if(!matrixOn) return;
+ mCtx.fillStyle = "rgba(5, 8, 22, 0.08)";
+ mCtx.fillRect(0, 0, mCanvas.width, mCanvas.height);
+ mCtx.fillStyle = "#00ff88";
+ mCtx.font = matrixFontSize + "px 'Fira Code', monospace";
+ const glyphs = "01アイウエオカキクケコSTARS<>/{}[]$#";
+ for(let i = 0; i < matrixDrops.length; i++){
+  const ch = glyphs[Math.floor(Math.random() * glyphs.length)];
+  const x = i * matrixFontSize;
+  const y = matrixDrops[i] * matrixFontSize;
+  mCtx.fillText(ch, x, y);
+  if(y > mCanvas.height && Math.random() > 0.975){
+   matrixDrops[i] = 0;
+  }
+  matrixDrops[i]++;
+ }
+}
+
+function showSingleHackingRobot(){
+ if(!hackingRobotEl) return;
+ clearTimeout(robotHideTimer);
+ const chosenSide = robotSides[Math.floor(Math.random() * robotSides.length)];
+ hackingRobotEl.classList.remove("from-left", "from-right", "from-bottom", "active");
+ hackingRobotEl.classList.add(chosenSide);
+ requestAnimationFrame(()=>{
+  requestAnimationFrame(()=>{
+   if(matrixOn) hackingRobotEl.classList.add("active");
+  });
+ });
+}
+
+function hideSingleHackingRobot(){
+ if(!hackingRobotEl) return;
+ hackingRobotEl.classList.remove("active");
+ clearTimeout(robotHideTimer);
+ robotHideTimer = setTimeout(()=>{
+  if(!matrixOn) hackingRobotEl.classList.remove("from-left", "from-right", "from-bottom");
+ }, 550);
+}
+
+function toggleMatrixRain(){
+ matrixOn = !matrixOn;
+ document.body.classList.toggle("matrix-active", matrixOn);
+ const label = document.getElementById("matrixBtnLabel");
+ if(matrixOn){
+  setupMatrixCanvas();
+  label.textContent = "Turn Matrix OFF";
+  clearInterval(matrixTimer);
+  matrixTimer = setInterval(drawMatrixFrame, 42);
+  showSingleHackingRobot();
+  toast("Cyber Matrix Rain ON");
+ } else {
+  clearInterval(matrixTimer);
+  matrixTimer = null;
+  mCtx.clearRect(0, 0, mCanvas.width, mCanvas.height);
+  label.textContent = "Turn Matrix ON";
+  hideSingleHackingRobot();
+  toast("Cyber Matrix Rain OFF");
+ }
+}
+
+window.addEventListener("resize", ()=>{
+ if(matrixOn) setupMatrixCanvas();
+});
+
+/* =========================================================
+   DEDICATED GAME & AI AGENT ROOMS
+========================================================= */
+let currentOpenRoom = null;
+const gamePoints = [0, 0, 0, 0, 0, 0];
+
+function syncRoomPointsUI(){
+ if(currentOpenRoom === null || currentOpenRoom === 6) return;
+ document.getElementById("roomPointsValue").textContent = gamePoints[currentOpenRoom];
+}
+
+function addGamePoints(roomIdx, delta){
+ if(roomIdx < 0 || roomIdx > 5) return;
+ gamePoints[roomIdx] = Math.max(0, gamePoints[roomIdx] + delta);
+ if(currentOpenRoom === roomIdx) syncRoomPointsUI();
+}
+
+function resetCurrentGamePoints(){
+ if(currentOpenRoom === null || currentOpenRoom === 6) return;
+ gamePoints[currentOpenRoom] = 0;
+ syncRoomPointsUI();
+ toast("Points reset for this game!");
+}
+
+function openGameRoom(roomIdx, title){
+ currentOpenRoom = roomIdx;
+ document.getElementById("roomTitle").textContent = title;
+ const ptsBar = document.getElementById("roomPointsBar");
+ if(roomIdx === 6){
+  ptsBar.style.display = "none";
+ } else {
+  ptsBar.style.display = "flex";
+  syncRoomPointsUI();
+ }
+ document.querySelectorAll(".room-stage").forEach(st=>st.classList.remove("active"));
+ document.getElementById("roomStage"+roomIdx).classList.add("active");
+ document.getElementById("gameRoomModal").classList.add("open");
+}
+
+function closeGameRoom(){
+ currentOpenRoom = null;
+ document.getElementById("gameRoomModal").classList.remove("open");
+}
+
+// 0. Pattern Memory
+let patSeq = [], patPlayerStep = 0, patLevel = 1, patPlaying = false;
+const patGrid = document.getElementById("patternGrid");
+for(let i=0;i<9;i++){
+ const cell = document.createElement("button");
+ cell.type = "button";
+ cell.className = "pattern-cell";
+ cell.textContent = i+1;
+ cell.addEventListener("click", ()=>handlePatternClick(i));
+ patGrid.appendChild(cell);
+}
+function flashCell(idx){
+ const cells = patGrid.querySelectorAll(".pattern-cell");
+ cells[idx].classList.add("lit");
+ setTimeout(()=>cells[idx].classList.remove("lit"), 380);
+}
+function startPatternRound(){
+ if(patPlaying)return;
+ patPlaying = true;
+ patPlayerStep = 0;
+ patSeq = Array.from({length: patLevel + 2}, ()=>Math.floor(Math.random()*9));
+ document.getElementById("patternStatus").textContent = `Level ${patLevel}: Watch carefully...`;
+ patSeq.forEach((cellIdx, i)=>{
+  setTimeout(()=>flashCell(cellIdx), (i+1)*600);
+ });
+ setTimeout(()=>{
+  patPlaying = false;
+  document.getElementById("patternStatus").textContent = `Your turn! Tap ${patSeq.length} tiles in order.`;
+ }, (patSeq.length+1)*600);
+}
+function handlePatternClick(idx){
+ if(patPlaying || !patSeq.length)return;
+ flashCell(idx);
+ if(patSeq[patPlayerStep] === idx){
+  patPlayerStep++;
+  addGamePoints(0, 5);
+  if(patPlayerStep === patSeq.length){
+   patLevel++;
+   addGamePoints(0, 15);
+   patSeq = [];
+   document.getElementById("patternStatus").textContent = `Great memory! Advancing to Level ${patLevel}. Press Start!`;
+  }
+ } else {
+  patLevel = 1;
+  patSeq = [];
+  document.getElementById("patternStatus").textContent = "Wrong tile! Reset to Level 1. Press Start to try again.";
+ }
+}
+
+// 1. Cross & Zero vs AI
+let tttState = Array(9).fill(""), tttOver = false;
+const winLines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function renderTTT(winCombo = []){
+ const board = document.getElementById("tttBoard");
+ board.innerHTML = "";
+ tttState.forEach((mark, i)=>{
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "ttt-cell" + (mark==="X" ? " x" : mark==="O" ? " o" : "") + (winCombo.includes(i) ? " win" : "");
+  btn.textContent = mark;
+  btn.addEventListener("click", ()=>playTTT(i));
+  board.appendChild(btn);
+ });
+}
+function checkTTTWinner(b){
+ for(const line of winLines){
+  const [a,c,d] = line;
+  if(b[a] && b[a]===b[c] && b[a]===b[d]) return {winner:b[a], line};
+ }
+ if(!b.includes("")) return {winner:"DRAW", line:[]};
+ return null;
+}
+function findBestAIMove(){
+ for(let i=0;i<9;i++){
+  if(!tttState[i]){ tttState[i]="O"; if(checkTTTWinner(tttState)?.winner==="O"){ tttState[i]=""; return i; } tttState[i]=""; }
+ }
+ for(let i=0;i<9;i++){
+  if(!tttState[i]){ tttState[i]="X"; if(checkTTTWinner(tttState)?.winner==="X"){ tttState[i]=""; return i; } tttState[i]=""; }
+ }
+ if(!tttState[4]) return 4;
+ const open = tttState.map((v,i)=>v===""?i:null).filter(v=>v!==null);
+ return open[Math.floor(Math.random()*open.length)];
+}
+function playTTT(idx){
+ if(tttOver || tttState[idx]) return;
+ tttState[idx] = "X";
+ let res = checkTTTWinner(tttState);
+ if(res){
+  tttOver=true; renderTTT(res.line);
+  if(res.winner==="X"){ addGamePoints(1, 20); document.getElementById("tttStatus").textContent = "Victory! You outsmarted STARS AI! (+20 pts)"; }
+  else { addGamePoints(1, 5); document.getElementById("tttStatus").textContent = "It's a Draw! (+5 pts)"; }
+  return;
+ }
+ renderTTT();
+ setTimeout(()=>{
+  if(tttOver) return;
+  const aiIdx = findBestAIMove();
+  if(aiIdx !== undefined) tttState[aiIdx] = "O";
+  res = checkTTTWinner(tttState);
+  if(res){ tttOver=true; renderTTT(res.line); document.getElementById("tttStatus").textContent = res.winner==="O" ? "STARS AI won this round!" : "It's a Draw!"; }
+  else { renderTTT(); document.getElementById("tttStatus").textContent = "Your turn (X)!"; }
+ }, 300);
+}
+function resetTTT(){ tttState=Array(9).fill(""); tttOver=false; renderTTT(); document.getElementById("tttStatus").textContent="Your turn (X) — tap any square!"; }
+resetTTT();
+
+// 2. Color Reflex Focus
+const stroopColors = [{name:"CYAN",hex:"#00d4ff"},{name:"PINK",hex:"#ff4ecd"},{name:"GREEN",hex:"#64ffb0"},{name:"GOLD",hex:"#ffd166"}];
+let stroopTargetHex = "", stroopStreak = 0, stroopBest = 0;
+function nextStroopRound(){
+ const w = stroopColors[Math.floor(Math.random()*stroopColors.length)];
+ const c = stroopColors[Math.floor(Math.random()*stroopColors.length)];
+ stroopTargetHex = c.hex;
+ const el = document.getElementById("stroopWord");
+ el.textContent = w.name; el.style.color = c.hex; el.style.textShadow = `0 0 20px ${c.hex}`;
+ const opts = document.getElementById("stroopOptions"); opts.innerHTML = "";
+ stroopColors.forEach(item=>{
+  const b = document.createElement("button");
+  b.type="button"; b.className="stroop-btn"; b.textContent=item.name; b.style.borderColor=item.hex;
+  b.addEventListener("click", ()=>{
+   if(item.hex===stroopTargetHex){
+    stroopStreak++; stroopBest=Math.max(stroopBest,stroopStreak);
+    addGamePoints(2, 10);
+    document.getElementById("stroopStatus").textContent=`Sharp focus! Streak: ${stroopStreak} | Best: ${stroopBest}`;
+   } else {
+    stroopStreak=0;
+    document.getElementById("stroopStatus").textContent=`Match the INK color! Streak: 0 | Best: ${stroopBest}`;
+   }
+   nextStroopRound();
+  });
+  opts.appendChild(b);
+ });
+}
+nextStroopRound();
+
+// 3. Number Logic Slider (Brain Logic & Spatial Reasoning Game)
+let logicTiles = [], logicMoves = 0;
+function isSolvable15(arr){
+ let inv = 0;
+ for(let i=0;i<15;i++){
+  for(let j=i+1;j<15;j++){
+   if(arr[i] && arr[j] && arr[i] > arr[j]) inv++;
+  }
+ }
+ const emptyRowFromBottom = 4 - Math.floor(arr.indexOf(0) / 4);
+ if(emptyRowFromBottom % 2 === 1) return inv % 2 === 0;
+ return inv % 2 === 1;
+}
+function resetLogicPuzzle(){
+ const base = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,0];
+ do {
+  for(let i = base.length - 1; i > 0; i--){
+   const j = Math.floor(Math.random() * (i + 1));
+   [base[i], base[j]] = [base[j], base[i]];
+  }
+ } while(!isSolvable15(base) || base.every((v, idx)=> v === (idx === 15 ? 0 : idx + 1)));
+ logicTiles = base;
+ logicMoves = 0;
+ renderLogicPuzzle();
+}
+function renderLogicPuzzle(){
+ const board = document.getElementById("logicBoard");
+ board.innerHTML = "";
+ let correctCount = 0;
+ logicTiles.forEach((val, idx)=>{
+  const btn = document.createElement("button");
+  btn.type = "button";
+  const isRightSpot = val !== 0 && val === idx + 1;
+  if(isRightSpot) correctCount++;
+  btn.className = "logic-tile" + (val === 0 ? " empty" : "") + (isRightSpot ? " correct-spot" : "");
+  btn.textContent = val === 0 ? "" : val;
+  btn.addEventListener("click", ()=>slideLogicTile(idx));
+  board.appendChild(btn);
+ });
+ const solved = logicTiles.slice(0, 15).every((v, i)=> v === i + 1);
+ document.getElementById("logicStatus").textContent = solved
+  ? `Brilliant logic! Solved 1-15 in ${logicMoves} moves! (+40 pts)`
+  : `Moves: ${logicMoves} | Correct Tiles: ${correctCount}/15`;
+}
+function slideLogicTile(idx){
+ const emptyIdx = logicTiles.indexOf(0);
+ const r1 = Math.floor(idx / 4), c1 = idx % 4;
+ const r2 = Math.floor(emptyIdx / 4), c2 = emptyIdx % 4;
+ if(Math.abs(r1 - r2) + Math.abs(c1 - c2) !== 1) return;
+ [logicTiles[idx], logicTiles[emptyIdx]] = [logicTiles[emptyIdx], logicTiles[idx]];
+ logicMoves++;
+ addGamePoints(3, 2);
+ const solved = logicTiles.slice(0, 15).every((v, i)=> v === i + 1);
+ if(solved) addGamePoints(3, 40);
+ renderLogicPuzzle();
+}
+resetLogicPuzzle();
+
+function canvasPoint(canvas, evt){
+ const rect = canvas.getBoundingClientRect();
+ const src = evt.touches ? evt.touches[0] : (evt.changedTouches ? evt.changedTouches[0] : evt);
+ return {
+  x: ((src.clientX - rect.left) / rect.width) * canvas.width,
+  y: ((src.clientY - rect.top) / rect.height) * canvas.height
+ };
+}
+
+// 4. Straight Boat Race (Tap Speed Pad + Screen Steer + Obstacle Slowdown)
+const btCanvas = document.getElementById("boatCanvas");
+const btCtx = btCanvas.getContext("2d");
+const BT_W = btCanvas.width, BT_H = btCanvas.height;
+
+let bt = {
+ p1: {x: 100, y: 140, speed: 1.0, targetY: 140},
+ ai: {x: 100, y: 300, speed: 2.3},
+ obstacles: [],
+ waveOffset: 0,
+ finishX: BT_W - 70,
+ over: false,
+ lastTapTime: 0,
+ tapImpulse: 1.0
+};
+
+function handleBoatTap(){
+ if(bt.over) return;
+ const now = Date.now();
+ const gap = bt.lastTapTime ? (now - bt.lastTapTime) : 700;
+ bt.lastTapTime = now;
+ if(gap < 240){
+  bt.tapImpulse = 5.4;
+  document.getElementById("boatCadenceText").textContent = "Tap rhythm: Fast (High Speed)";
+ } else if(gap < 520){
+  bt.tapImpulse = 3.5;
+  document.getElementById("boatCadenceText").textContent = "Tap rhythm: Medium";
+ } else {
+  bt.tapImpulse = 1.6;
+  document.getElementById("boatCadenceText").textContent = "Tap rhythm: Slow (Gentle)";
+ }
+}
+
+btCanvas.addEventListener("pointerdown", (e)=>{
+ if(bt.over) return;
+ const pt = canvasPoint(btCanvas, e);
+ bt.p1.targetY = Math.max(36, Math.min(BT_H - 36, pt.y));
+});
+btCanvas.addEventListener("pointermove", (e)=>{
+ if(bt.over) return;
+ if(e.buttons === 1 || e.pointerType === "touch"){
+  const pt = canvasPoint(btCanvas, e);
+  bt.p1.targetY = Math.max(36, Math.min(BT_H - 36, pt.y));
+ }
+});
+
+function resetBoatRace(){
+ bt.p1.x = 100; bt.p1.y = 140; bt.p1.targetY = 140; bt.p1.speed = 1.0;
+ bt.ai.x = 100; bt.ai.y = 300;
+ bt.over = false; bt.lastTapTime = 0; bt.tapImpulse = 1.0;
+ bt.obstacles = Array.from({length: 6}, (_, i)=>({
+  x: 220 + i * 85,
+  y: 65 + ((i * 65) % (BT_H - 130)),
+  r: 22
+ }));
+ document.getElementById("boatCadenceText").textContent = "Tap rhythm: Steady";
+ document.getElementById("boatStatus").textContent = "You vs Computer AI — Tap circle for speed!";
+}
+
+function updateBoatRace(){
+ bt.waveOffset += 4.2;
+ if(bt.over) return;
+
+ bt.tapImpulse = Math.max(0.7, bt.tapImpulse * 0.985);
+
+ let inObstacle = false;
+ for(const ob of bt.obstacles){
+  if(Math.hypot(bt.p1.x - ob.x, bt.p1.y - ob.y) < ob.r + 22){
+   inObstacle = true;
+   break;
+  }
+ }
+
+ const desiredSpeed = inObstacle ? Math.min(1.05, bt.tapImpulse * 0.45) : bt.tapImpulse;
+ bt.p1.speed += (desiredSpeed - bt.p1.speed) * 0.14;
+ bt.p1.x += bt.p1.speed;
+ bt.p1.y += (bt.p1.targetY - bt.p1.y) * 0.1;
+ bt.p1.y = Math.max(34, Math.min(BT_H - 34, bt.p1.y));
+
+ let aiVy = 0;
+ for(const ob of bt.obstacles){
+  const dx = ob.x - bt.ai.x, dy = ob.y - bt.ai.y;
+  if(dx > -25 && dx < 105 && Math.abs(dy) < 42){
+   aiVy += dy >= 0 ? -2.6 : 2.6;
+  }
+ }
+ bt.ai.y = Math.max(34, Math.min(BT_H - 34, bt.ai.y + aiVy));
+ bt.ai.x += bt.ai.speed;
+
+ const p1Pct = Math.min(100, Math.round(((bt.p1.x - 100) / (bt.finishX - 100)) * 100));
+ const aiPct = Math.min(100, Math.round(((bt.ai.x - 100) / (bt.finishX - 100)) * 100));
+ document.getElementById("boatStatus").textContent = inObstacle
+  ? `In obstacle zone — slowed down! | You: ${p1Pct}% | AI: ${aiPct}%`
+  : `You: ${p1Pct}% (Speed: ${bt.p1.speed.toFixed(1)}) | Computer AI: ${aiPct}%`;
+
+ if(bt.p1.x >= bt.finishX){
+  bt.over = true;
+  addGamePoints(4, 30);
+  document.getElementById("boatStatus").textContent = "You Won the Boat Race against Computer AI! (+30 pts)";
+ } else if(bt.ai.x >= bt.finishX){
+  bt.over = true;
+  document.getElementById("boatStatus").textContent = "Computer AI reached the finish line first! Press New Race.";
+ }
+}
+
+function drawBoatRace(){
+ btCtx.fillStyle = "#05192d"; btCtx.fillRect(0, 0, BT_W, BT_H);
+ btCtx.strokeStyle = "rgba(0,212,255,0.16)"; btCtx.lineWidth = 1.5;
+ for(let y = 40; y < BT_H; y += 48){
+  btCtx.beginPath();
+  for(let x = 0; x <= BT_W; x += 32){
+   const wy = y + Math.sin((x + bt.waveOffset) * 0.04) * 3;
+   if(x===0) btCtx.moveTo(x, wy); else btCtx.lineTo(x, wy);
+  }
+  btCtx.stroke();
+ }
+
+ btCtx.strokeStyle = "#64ffb0"; btCtx.setLineDash([8, 8]);
+ btCtx.beginPath(); btCtx.moveTo(bt.finishX, 16); btCtx.lineTo(bt.finishX, BT_H - 16); btCtx.stroke();
+ btCtx.setLineDash([]);
+
+ for(const ob of bt.obstacles){
+  btCtx.beginPath(); btCtx.arc(ob.x, ob.y, ob.r + 12, 0, Math.PI*2);
+  btCtx.fillStyle = "rgba(255,140,66,0.15)"; btCtx.fill();
+  btCtx.beginPath(); btCtx.arc(ob.x, ob.y, ob.r, 0, Math.PI*2);
+  btCtx.fillStyle = "#64748b"; btCtx.fill();
+  btCtx.strokeStyle = "#ff8c42"; btCtx.lineWidth = 2; btCtx.stroke();
+ }
+
+ btCtx.save(); btCtx.translate(bt.p1.x, bt.p1.y);
+ btCtx.fillStyle = "#00d4ff";
+ btCtx.beginPath(); btCtx.moveTo(30, 0); btCtx.lineTo(-22, -14); btCtx.lineTo(-15, 0); btCtx.lineTo(-22, 14); btCtx.closePath(); btCtx.fill();
+ btCtx.fillStyle = "#041020"; btCtx.font = "700 9px Poppins, sans-serif"; btCtx.fillText("YOU", -14, 3);
+ btCtx.restore();
+
+ btCtx.save(); btCtx.translate(bt.ai.x, bt.ai.y);
+ btCtx.fillStyle = "#ff4ecd";
+ btCtx.beginPath(); btCtx.moveTo(30, 0); btCtx.lineTo(-22, -14); btCtx.lineTo(-15, 0); btCtx.lineTo(-22, 14); btCtx.closePath(); btCtx.fill();
+ btCtx.fillStyle = "#041020"; btCtx.font = "700 9px Poppins, sans-serif"; btCtx.fillText("AI", -10, 3);
+ btCtx.restore();
+}
+resetBoatRace();
+
+// 5. Brain Card Matching Game (16 cards = 8 pairs)
+const matchSymbols = ["⚡","🧠","🚀","💎","🔥","🎯","🌙","🛡️"];
+let matchDeck = [], matchFlipped = [], matchMatched = [], matchMoves = 0, matchLock = false;
+
+function resetMatchGame(){
+ const doubled = [...matchSymbols, ...matchSymbols];
+ for(let i = doubled.length - 1; i > 0; i--){
+  const j = Math.floor(Math.random() * (i + 1));
+  [doubled[i], doubled[j]] = [doubled[j], doubled[i]];
+ }
+ matchDeck = doubled;
+ matchFlipped = [];
+ matchMatched = [];
+ matchMoves = 0;
+ matchLock = false;
+ renderMatchBoard();
+ document.getElementById("matchStatus").textContent = "Matches Found: 0 / 8 | Moves: 0";
+}
+
+function renderMatchBoard(){
+ const grid = document.getElementById("matchGrid");
+ grid.innerHTML = "";
+ matchDeck.forEach((sym, idx)=>{
+  const isOpen = matchFlipped.includes(idx) || matchMatched.includes(idx);
+  const isDone = matchMatched.includes(idx);
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "match-card" + (isOpen ? " open" : "") + (isDone ? " matched" : "");
+  btn.textContent = isOpen ? sym : "?";
+  btn.addEventListener("click", ()=>flipMatchCard(idx));
+  grid.appendChild(btn);
+ });
+}
+
+function flipMatchCard(idx){
+ if(matchLock || matchFlipped.includes(idx) || matchMatched.includes(idx)) return;
+ matchFlipped.push(idx);
+ renderMatchBoard();
+ if(matchFlipped.length === 2){
+  matchMoves++;
+  const [a, b] = matchFlipped;
+  if(matchDeck[a] === matchDeck[b]){
+   matchMatched.push(a, b);
+   matchFlipped = [];
+   addGamePoints(5, 15);
+   renderMatchBoard();
+   if(matchMatched.length === matchDeck.length){
+    addGamePoints(5, 25);
+    document.getElementById("matchStatus").textContent = `Awesome! All 8 pairs matched in ${matchMoves} moves! (+25 bonus pts)`;
+   } else {
+    document.getElementById("matchStatus").textContent = `Matches Found: ${matchMatched.length/2} / 8 | Moves: ${matchMoves}`;
+   }
+  } else {
+   matchLock = true;
+   setTimeout(()=>{
+    matchFlipped = [];
+    matchLock = false;
+    renderMatchBoard();
+    document.getElementById("matchStatus").textContent = `Matches Found: ${matchMatched.length/2} / 8 | Moves: ${matchMoves}`;
+   }, 650);
+  }
+ }
+}
+resetMatchGame();
+
+// 6. AI Agent Room Interactions (Search, Copy, Accordion)
+async function copyAgentText(text){
+ try {
+  if(navigator.clipboard && window.isSecureContext){
+   await navigator.clipboard.writeText(text);
+  } else {
+   const area = document.createElement("textarea");
+   area.value = text;
+   area.setAttribute("readonly", "");
+   area.style.position = "fixed";
+   area.style.opacity = "0";
+   document.body.appendChild(area);
+   area.select();
+   const ok = document.execCommand("copy");
+   area.remove();
+   if(!ok) throw new Error("Copy unavailable");
+  }
+  toast("Copied to clipboard");
+ } catch(err){
+  toast("Copy failed — select and copy manually");
+ }
+}
+
+document.querySelectorAll(".mark-copy").forEach(button=>{
+ button.addEventListener("click", ()=>copyAgentText(button.dataset.copy));
+});
+
+const markAllCommands = [
+ "git clone https://github.com/FatihMakes/Mark-LVII.git",
+ "cd Mark-LVII",
+ "python setup.py",
+ "python main.py"
+];
+document.getElementById("markCopyAll").addEventListener("click", ()=>copyAgentText(markAllCommands.join("\n")));
+
+const markFeatureSearch = document.getElementById("markFeatureSearch");
+const markFeatureCards = [...document.querySelectorAll("#markFeatureGrid .mark-feature-card")];
+const markFeatureEmpty = document.getElementById("markFeatureEmpty");
+markFeatureSearch.addEventListener("input", ()=>{
+ const q = markFeatureSearch.value.trim().toLowerCase();
+ let count = 0;
+ markFeatureCards.forEach(card=>{
+  const match = (card.dataset.search + " " + card.innerText).toLowerCase().includes(q);
+  card.hidden = !match;
+  if(match) count++;
+ });
+ markFeatureEmpty.style.display = count ? "none" : "block";
+});
+
+const markCommandSearch = document.getElementById("markCommandSearch");
+const markCommandGroups = [...document.querySelectorAll("#markCommandGroups .mark-cmd-group")];
+const markCommandEmpty = document.getElementById("markCommandEmpty");
+markCommandSearch.addEventListener("input", ()=>{
+ const q = markCommandSearch.value.trim().toLowerCase();
+ let total = 0;
+ markCommandGroups.forEach(group=>{
+  let visible = 0;
+  group.querySelectorAll(".mark-cmd-item").forEach(item=>{
+   const match = (item.dataset.search + " " + item.innerText).toLowerCase().includes(q);
+   item.hidden = !match;
+   if(match) visible++;
+  });
+  group.hidden = visible === 0;
+  total += visible;
+ });
+ markCommandEmpty.style.display = total ? "none" : "block";
+});
+
+document.querySelectorAll(".mark-acc-toggle").forEach(button=>{
+ button.addEventListener("click", ()=>{
+  const item = button.closest(".mark-acc-item");
+  const open = item.classList.toggle("open");
+  button.setAttribute("aria-expanded", String(open));
+ });
+});
+
+// Room Loop for Active Canvas Games
+function loopRoomGames(){
+ if(currentOpenRoom === 4){ updateBoatRace(); drawBoatRace(); }
+ requestAnimationFrame(loopRoomGames);
+}
+loopRoomGames();
+
+// Bonus Tool: Focus Breath Pulse
+let breathTimer = null, breathActive = false, breathExpand = false;
+function toggleBreathGuide(){
+ const circle = document.getElementById("breathCircle");
+ const btn = document.getElementById("breathBtn");
+ if(breathActive){
+  clearInterval(breathTimer);
+  breathActive = false;
+  circle.classList.remove("expand");
+  circle.textContent = "Ready";
+  btn.textContent = "Start Focus Guide";
+  return;
+ }
+ breathActive = true;
+ btn.textContent = "Stop Guide";
+ const cycle = ()=>{
+  breathExpand = !breathExpand;
+  circle.classList.toggle("expand", breathExpand);
+  circle.textContent = breathExpand ? "Breathe In" : "Breathe Out";
+ };
+ cycle();
+ breathTimer = setInterval(cycle, 4000);
+}
+
+// Typing speed test
+let typingTime=30,typingInterval=null,typingActive=false;
+function startTyping(){
+ clearInterval(typingInterval);
+ typingTime=30;typingActive=true;
+ const input=document.getElementById("typingInput");
+ input.disabled=false;input.value="";input.focus();
+ document.getElementById("typingResult").textContent="Time: 30 seconds | WPM: 0";
+ typingInterval=setInterval(()=>{
+  typingTime--;
+  updateTypingStats();
+  if(typingTime<=0){
+   clearInterval(typingInterval);typingActive=false;input.disabled=true;
+   document.getElementById("typingResult").textContent+=" | Time is up!";
+  }
+ },1000);
+}
+function updateTypingStats(){
+ const typed=document.getElementById("typingInput").value.trim();
+ const words=typed?typed.split(/\s+/).length:0;
+ const elapsed=Math.max(1,30-typingTime);
+ const wpm=Math.round(words/(elapsed/60));
+ document.getElementById("typingResult").textContent=`Time: ${typingTime}s | Words: ${words} | WPM: ${wpm}`;
+}
+document.getElementById("typingInput").addEventListener("input",()=>{
+ if(typingActive)updateTypingStats();
+});
+function resetTyping(){
+ clearInterval(typingInterval);typingActive=false;typingTime=30;
+ const input=document.getElementById("typingInput");
+ input.value="";input.disabled=true;
+ document.getElementById("typingResult").textContent="Ready for a 30-second test.";
+}
+
+// QR generator
+function makeQR(){
+ const value=document.getElementById("qrInput").value.trim();
+ const box=document.getElementById("qrBox");
+ box.innerHTML="";
+ if(!value){box.textContent="Enter some text or a URL first.";return}
+ if(!window.QRCode){box.textContent="QR library did not load. Check your internet connection.";return}
+ new QRCode(box,{text:value,width:150,height:150,colorDark:"#071326",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H});
+}
+
+/* =========================================================
+   STARS SMART ASSISTANT + ISOLATED IN-MEMORY SESSION GEMINI KEY & AUTO MODEL DETECTION
+========================================================= */
+let geminiModeOn = false;
+let sessionGeminiKey = ""; // Strictly in-memory per user tab; never stored in localStorage/sessionStorage/files
+let cachedWorkingModel = ""; // Transient in-memory model cache per session
+
+function refreshGeminiUI(){
+ const panel = document.getElementById("geminiKeyPanel");
+ const btn = document.getElementById("geminiToggleBtn");
+ const modeLabel = document.getElementById("assistantModeLabel");
+ const statusEl = document.getElementById("geminiKeyStatus");
+
+ panel.classList.toggle("active", geminiModeOn);
+ btn.innerHTML = geminiModeOn
+  ? '<i class="fas fa-key"></i> Gemini AI Mode: ON'
+  : '<i class="fas fa-key"></i> Gemini AI Mode: OFF';
+
+ if(geminiModeOn && sessionGeminiKey){
+  modeLabel.textContent = "Gemini AI (Your Session Key)";
+  modeLabel.style.color = "var(--green)";
+  statusEl.textContent = "Active in your current session memory only. Never saved on disk or shared with other users.";
+  statusEl.style.color = "var(--green)";
+ } else if(geminiModeOn){
+  modeLabel.textContent = "Gemini AI (Key Needed)";
+  modeLabel.style.color = "#ffd166";
+  statusEl.textContent = "Paste your own Gemini API key and click Use Key.";
+  statusEl.style.color = "#ffd166";
+ } else {
+  modeLabel.textContent = "Local Mode";
+  modeLabel.style.color = "var(--blue)";
+  statusEl.textContent = "No session key active — using Local Mode.";
+  statusEl.style.color = "var(--muted)";
+ }
+}
+
+function toggleGeminiMode(){
+ geminiModeOn = !geminiModeOn;
+ refreshGeminiUI();
+ toast(geminiModeOn ? "Gemini AI Mode ON" : "Gemini AI Mode OFF");
+}
+
+function saveSessionGeminiKey(){
+ const inp = document.getElementById("geminiApiKeyInput");
+ const val = inp.value.trim();
+ if(!val){
+  toast("Please enter a Gemini API key first.");
+  return;
+ }
+ sessionGeminiKey = val;
+ cachedWorkingModel = "";
+ inp.value = "";
+ refreshGeminiUI();
+ toast("Key set in your session memory only.");
+}
+
+function clearSessionGeminiKey(){
+ sessionGeminiKey = "";
+ cachedWorkingModel = "";
+ document.getElementById("geminiApiKeyInput").value = "";
+ refreshGeminiUI();
+ toast("Session Gemini key cleared.");
+}
+
+refreshGeminiUI();
+
+function addChatMessage(message,type){
+ const box=document.getElementById("chatBox");
+ const div=document.createElement("div");
+ div.className="chat-msg "+type;
+ div.textContent=message;
+ box.appendChild(div);box.scrollTop=box.scrollHeight;
+}
+
+async function fetchWithTimeout(url, options = {}, timeoutMs = 25000){
+ const controller = new AbortController();
+ const timer = setTimeout(()=>controller.abort(), timeoutMs);
+ try {
+  return await fetch(url, { ...options, signal: controller.signal });
+ } catch (err) {
+  if(err && err.name === "AbortError"){
+   const tErr = new Error(`Request timed out after ${Math.round(timeoutMs/1000)}s (check network speed).`);
+   tErr.status = 408;
+   throw tErr;
+  }
+  throw err;
+ } finally {
+  clearTimeout(timer);
+ }
+}
+
+async function callGeminiModel(modelName, apiKey, promptText){
+ const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+ const res = await fetchWithTimeout(endpoint, {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+   contents: [{ parts: [{ text: promptText }] }]
+  })
+ }, 25000);
+
+ const rawText = await res.text();
+ let parsed = null;
+ try { parsed = JSON.parse(rawText); } catch (_) {}
+
+ if(!res.ok){
+  const apiMsg = parsed?.error?.message || rawText || `HTTP ${res.status}`;
+  const err = new Error(`(${res.status}) ${apiMsg}`);
+  err.status = res.status;
+  throw err;
+ }
+
+ const candidate = parsed?.candidates?.[0];
+ const parts = candidate?.content?.parts || [];
+
+ const normalText = parts
+  .filter(p => typeof p.text === "string" && !p.thought)
+  .map(p => p.text)
+  .join("")
+  .trim();
+
+ const fallbackText = parts
+  .filter(p => typeof p.text === "string")
+  .map(p => p.text)
+  .join("")
+  .trim();
+
+ const reply = normalText || fallbackText;
+ if(!reply){
+  const reason = candidate?.finishReason || parsed?.promptFeedback?.blockReason || "UNKNOWN";
+  throw new Error(`Empty text from ${modelName} (reason: ${reason}).`);
+ }
+ return reply;
+}
+
+async function detectWorkingGeminiModel(apiKey){
+ if(cachedWorkingModel) return [cachedWorkingModel];
+
+ const fallbackModels = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"];
+ try {
+  const listUrl = `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`;
+  const res = await fetchWithTimeout(listUrl, {}, 12000);
+  const rawText = await res.text();
+  let parsed = null;
+  try { parsed = JSON.parse(rawText); } catch (_) {}
+
+  if(!res.ok){
+   const apiMsg = parsed?.error?.message || rawText || `HTTP ${res.status}`;
+   const err = new Error(`(${res.status}) ${apiMsg}`);
+   err.status = res.status;
+   throw err;
+  }
+
+  const models = Array.isArray(parsed?.models) ? parsed.models : [];
+  const supported = models
+   .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes("generateContent"))
+   .map(m => (m.name || "").replace(/^models\//, ""))
+   .filter(name =>
+    name &&
+    !name.includes("embedding") &&
+    !name.includes("imagen") &&
+    !name.includes("veo") &&
+    !name.includes("-tts") &&
+    !name.includes("-audio") &&
+    !name.includes("-live")
+   );
+
+  supported.sort((a, b) => {
+   const score = n => {
+    let s = 0;
+    if(n.includes("flash")) s += 30;
+    if(n.includes("pro")) s += 20;
+    const ver = parseFloat((n.match(/\d+(\.\d+)?/) || ["0"])[0]);
+    s += isNaN(ver) ? 0 : ver;
+    return s;
+   };
+   return score(b) - score(a);
+  });
+
+  const ordered = supported.length ? supported : fallbackModels;
+  return ordered.slice(0, 3);
+ } catch (err) {
+  if(err?.status === 401 || err?.status === 403 || /API_KEY_INVALID|key expired|PERMISSION_DENIED/i.test(err?.message || "")){
+   throw err;
+  }
+  return fallbackModels;
+ }
+}
+
+async function askGeminiDirect(apiKey, promptText){
+ const candidates = await detectWorkingGeminiModel(apiKey);
+ const modelList = Array.isArray(candidates) ? candidates : [candidates];
+ let lastError = null;
+
+ for(const modelName of modelList){
+  try {
+   const reply = await callGeminiModel(modelName, apiKey, promptText);
+   cachedWorkingModel = modelName;
+   return reply;
+  } catch (err) {
+   lastError = err;
+   if(err?.status === 401 || err?.status === 403 || /API_KEY_INVALID|key expired|PERMISSION_DENIED/i.test(err?.message || "")){
+    cachedWorkingModel = "";
+    throw err;
+   }
+   continue;
+  }
+ }
+
+ cachedWorkingModel = "";
+ throw lastError || new Error("Could not get a response from any available Gemini model.");
+}
+
+function runLocalAssistant(message){
+ const q = message.toLowerCase();
+ if(q.includes("hello")||q.includes("hi")||q.includes("hey")){
+  const who = sessionUsername ? `, ${sessionUsername}` : "";
+  return `Hello${who}! Welcome to STARS Portfolio. Ask me about HTML, CSS, JavaScript, Python, cybersecurity, study tips, or turn on Gemini AI Mode with your own key!`;
+ } else if(q.includes("html")){
+  return "HTML structures web content using semantic tags like <header>, <main>, <section>, and <footer>. Practice clean accessibility attributes too!";
+ } else if(q.includes("css")){
+  return "CSS controls visual styling: Flexbox & Grid for layouts, CSS variables for theming, and smooth transitions/animations for motion.";
+ } else if(q.includes("javascript")||q.includes("js")){
+  return "JavaScript powers interactivity—DOM updates, event listeners, async logic, and client-side state. Break big features into small functions.";
+ } else if(q.includes("python")){
+  return "Python is great for clean syntax, problem-solving, automation, data analysis, and backend scripts. Start with lists, dicts, loops, and functions.";
+ } else if(q.includes("cyber")||q.includes("password")||q.includes("security")){
+  return "Cybersecurity tip: Use unique strong passwords with letters, numbers & symbols, enable 2FA on important accounts, and verify links before clicking.";
+ } else if(q.includes("study")||q.includes("learn")||q.includes("tip")){
+  return "Study tip: Practice 30–45 minutes of focused coding or problem-solving daily, build small mini-projects, and test your understanding by explaining concepts in your own words.";
+ } else if(q.includes("riddle")||q.includes("puzzle")||q.includes("brain")){
+  return "Mini Brain Teaser: I am an odd number. Take away one letter and I become even. What number am I? (Answer: SEVEN -> EVEN!)";
+ } else if(q.includes("your name")||q.includes("who are you")){
+  return "I'm STARS Smart Assistant—an enhanced in-browser helper built for STARS Portfolio.";
+ } else if(q.includes("thank")){
+  return "You're very welcome! Keep exploring, building, and sharpening your skills.";
+ } else {
+  return `Interesting question about "${message}"! Try asking about HTML, CSS, JavaScript, Python, cybersecurity, study tips, or turn on Gemini AI Mode with your own API key.`;
+ }
+}
+
+async function sendChat(){
+ const input=document.getElementById("chatInput");
+ const message=input.value.trim();
+ if(!message)return;
+ addChatMessage(message,"user");
+ input.value="";
+
+ if(geminiModeOn){
+  if(!sessionGeminiKey){
+   addChatMessage("Gemini AI Mode is ON, but no session API key is set yet. Paste your own Gemini API key above and click Use Key.", "bot");
+   return;
+  }
+  addChatMessage("Thinking with Gemini...", "bot");
+  const box = document.getElementById("chatBox");
+  const pendingNode = box.lastElementChild;
+  try {
+   const aiReply = await askGeminiDirect(sessionGeminiKey, message);
+   pendingNode.textContent = aiReply;
+  } catch (err) {
+   pendingNode.textContent = `Gemini API Error: ${err.message || "Check API key, billing/quota, or network connection."}`;
+  }
+  box.scrollTop = box.scrollHeight;
+  return;
+ }
+
+ const answer = runLocalAssistant(message);
+ setTimeout(()=>addChatMessage(answer,"bot"),260);
+}
+
+// Kali Linux Practice Terminal (Simulated in-browser sandbox)
+const termFiles = {
+ "readme.txt": "STARS Kali Linux Sandbox\nCommands: help, ls, pwd, whoami, uname -a, id, ip a, cat, touch, echo, rm, calc, date, clear",
+ "notes.txt": "Practice Linux commands safely in the browser sandbox."
+};
+const termHistory = [];
+let termHistIdx = -1;
+
+function handleTerminalKey(e){
+ if(e.key === "Enter"){
+  runTerminal();
+ } else if(e.key === "ArrowUp"){
+  if(termHistory.length){
+   termHistIdx = termHistIdx <= 0 ? termHistory.length - 1 : termHistIdx - 1;
+   e.target.value = termHistory[termHistIdx];
+   e.preventDefault();
+  }
+ } else if(e.key === "ArrowDown"){
+  if(termHistory.length){
+   termHistIdx = (termHistIdx + 1) % termHistory.length;
+   e.target.value = termHistory[termHistIdx];
+   e.preventDefault();
+  }
+ }
+}
+
+function runTerminal(){
+ const input=document.getElementById("terminalInput");
+ const output=document.getElementById("terminalOutput");
+ const raw=input.value.trim();
+ if(!raw)return;
+ termHistory.push(raw);
+ termHistIdx = termHistory.length;
+
+ const lower=raw.toLowerCase();
+ if(lower==="clear"){output.textContent="kali@stars-kali:~$ Terminal cleared.";input.value="";return}
+
+ let response = "";
+ if(lower==="help"){
+  response = [
+   "Kali Linux sandbox commands:",
+   "help              - list commands",
+   "ls                - list files in current directory",
+   "pwd               - print current working directory",
+   "whoami / id       - show current user & identity",
+   "uname -a          - show Kali kernel / system info",
+   "ip a / ifconfig   - show simulated network interface info",
+   "cat <file>        - display file contents",
+   "touch <file>      - create a new file",
+   "echo <msg> > <f>  - write text to a file",
+   "rm <file>         - remove a file",
+   "calc <math>       - evaluate arithmetic (e.g. calc 15+25*2)",
+   "date              - show current date & time",
+   "clear             - clear terminal screen"
+  ].join("\n");
+ } else if(lower==="ls"){
+  const names = Object.keys(termFiles);
+  response = names.length ? names.join("    ") : "(empty)";
+ } else if(lower==="pwd"){
+  response = "/home/kali/stars-workspace";
+ } else if(lower==="whoami"){
+  response = sessionUsername ? getFirstName(sessionUsername).toLowerCase() : "kali";
+ } else if(lower==="id"){
+  const u = sessionUsername ? getFirstName(sessionUsername).toLowerCase() : "kali";
+  response = `uid=1000(${u}) gid=1000(${u}) groups=1000(${u}),27(sudo),142(wireshark)`;
+ } else if(lower==="uname" || lower==="uname -a"){
+  response = "Linux stars-kali 6.11.0-kali2-amd64 #1 SMP PREEMPT_DYNAMIC Kali x86_64 GNU/Linux";
+ } else if(lower==="ip a" || lower==="ifconfig"){
+  response = "eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500\n    inet 192.168.1.42/24 brd 192.168.1.255 scope global eth0 (simulated sandbox)";
+ } else if(lower==="date"){
+  response = new Date().toString();
+ } else if(lower.startsWith("cat ")){
+  const fname = raw.slice(4).trim();
+  response = Object.prototype.hasOwnProperty.call(termFiles, fname)
+   ? termFiles[fname]
+   : `cat: ${fname}: No such file or directory`;
+ } else if(lower.startsWith("touch ")){
+  const fname = raw.slice(6).trim();
+  if(!fname){ response = "Usage: touch <filename>"; }
+  else {
+   if(!Object.prototype.hasOwnProperty.call(termFiles, fname)) termFiles[fname] = "";
+   response = `Created: ${fname}`;
+  }
+ } else if(lower.startsWith("rm ")){
+  const fname = raw.slice(3).trim();
+  if(Object.prototype.hasOwnProperty.call(termFiles, fname)){
+   delete termFiles[fname];
+   response = `Removed: ${fname}`;
+  } else {
+   response = `rm: cannot remove '${fname}': No such file or directory`;
+  }
+ } else if(lower.startsWith("echo ")){
+  const rest = raw.slice(5);
+  const redirIdx = rest.indexOf(">");
+  if(redirIdx !== -1){
+   const textPart = rest.slice(0, redirIdx).trim().replace(/^["']|["']$/g, "");
+   const filePart = rest.slice(redirIdx + 1).trim();
+   if(!filePart){ response = "Usage: echo <text> > <filename>"; }
+   else { termFiles[filePart] = textPart; response = `Wrote to ${filePart}`; }
+  } else {
+   response = rest.replace(/^["']|["']$/g, "");
+  }
+ } else if(lower.startsWith("calc ")){
+  const expr = raw.slice(5).trim();
+  if(/^[0-9+\-*/().%\s]+$/.test(expr)){
+   try {
+    const val = Function('"use strict";return (' + expr + ')')();
+    response = `${expr} = ${val}`;
+   } catch (err) {
+    response = "Invalid math expression.";
+   }
+  } else {
+   response = "Only numbers and + - * / ( ) % are allowed in calc.";
+  }
+ } else {
+  response = `bash: ${raw}: command not found (type 'help')`;
+ }
+
+ output.textContent += "\n\nkali@stars-kali:~$ " + raw + "\n" + response;
+ output.scrollTop = output.scrollHeight;
+ input.value = "";
+}
+
+// Quiz
+const quizQuestions=[
+ {question:"Question 1: What does HTML stand for?",options:["HyperText Markup Language","HighText Machine Language","Hyper Tool Multi Language"],correct:0,explain:"HTML stands for HyperText Markup Language."},
+ {question:"Question 2: Which language styles web pages?",options:["Python","CSS","SQL"],correct:1,explain:"CSS controls the appearance and layout of web pages."},
+ {question:"Question 3: Which one is a programming language?",options:["JavaScript","JPEG","HTTP"],correct:0,explain:"JavaScript is a programming language used on the web."},
+ {question:"Question 4: What does CPU stand for?",options:["Central Processing Unit","Computer Personal Utility","Central Program Upload"],correct:0,explain:"CPU stands for Central Processing Unit."},
+ {question:"Question 5: Which symbol starts a CSS class selector?",options:["#",".","@"],correct:1,explain:"A dot (.) selects a CSS class."}
+];
+let quizIndex=0;
+function renderQuiz(){
+ const q=quizQuestions[quizIndex];
+ document.getElementById("quizQuestion").textContent=q.question;
+ document.getElementById("quizAnswer").innerHTML='<option value="">Choose your answer</option>'+q.options.map((x,i)=>`<option value="${i}">${x}</option>`).join("");
+ document.getElementById("quizResult").textContent=`Question ${quizIndex+1} of ${quizQuestions.length}`;
+}
+function checkQuiz(){
+ const value=document.getElementById("quizAnswer").value;
+ const result=document.getElementById("quizResult");
+ if(value==="")return result.textContent="Please choose an answer.";
+ const q=quizQuestions[quizIndex];
+ result.textContent=Number(value)===q.correct?"Correct! "+q.explain:"Not quite. "+q.explain;
+}
+function nextQuiz(){quizIndex=(quizIndex+1)%quizQuestions.length;renderQuiz()}
+renderQuiz();
+
+// To-do list with local storage
+let todos=[];
+try{todos=JSON.parse(localStorage.getItem("stars-todos")||"[]");if(!Array.isArray(todos))todos=[]}catch(e){todos=[]}
+function updateTodoDashCount(){
+ const el = document.getElementById("dashTodoCount");
+ if(el) el.textContent = todos.length;
+}
+function saveTodos(){localStorage.setItem("stars-todos",JSON.stringify(todos));updateTodoDashCount()}
+function renderTodos(){
+ const list=document.getElementById("todoList");list.innerHTML="";
+ todos.forEach((todo,index)=>{
+  const li=document.createElement("li");
+  li.style.cssText="display:flex;align-items:center;gap:8px;padding:9px 3px;border-bottom:1px solid var(--border);font-size:13px";
+  const check=document.createElement("input");check.type="checkbox";check.checked=todo.done;check.style.width="auto";
+  check.addEventListener("change",()=>{todos[index].done=check.checked;saveTodos();renderTodos()});
+  const label=document.createElement("span");label.textContent=todo.text;label.style.flex="1";
+  if(todo.done)label.style.textDecoration="line-through";
+  const remove=document.createElement("button");remove.textContent="×";remove.className="icon-btn";remove.style.width="30px";remove.style.height="30px";
+  remove.addEventListener("click",()=>{todos.splice(index,1);saveTodos();renderTodos()});
+  li.append(check,label,remove);list.appendChild(li);
+ });
+ updateTodoDashCount();
+}
+function addTodo(){
+ const input=document.getElementById("todoInput");
+ const text=input.value.trim();if(!text)return;
+ todos.push({text,done:false});saveTodos();renderTodos();input.value="";
+}
+renderTodos();
+
+// Notes with local storage
+document.getElementById("notesInput").value=localStorage.getItem("stars-notes")||"";
+function saveNotes(){
+ localStorage.setItem("stars-notes",document.getElementById("notesInput").value);
+ document.getElementById("notesStatus").textContent="Notes saved in this browser!";
+}
+function clearNotes(){
+ document.getElementById("notesInput").value="";
+ localStorage.removeItem("stars-notes");
+ document.getElementById("notesStatus").textContent="Notes cleared.";
+}
+
+// Stopwatch
+let stopwatchStart=0,stopwatchElapsed=0,stopwatchInterval=null;
+function updateStopwatch(){
+ const ms=stopwatchElapsed+(stopwatchStart?Date.now()-stopwatchStart:0);
+ const total=Math.floor(ms/1000);
+ const minutes=String(Math.floor(total/60)).padStart(2,"0");
+ const seconds=String(total%60).padStart(2,"0");
+ const tenths=Math.floor((ms%1000)/100);
+ document.getElementById("stopwatchDisplay").textContent=`${minutes}:${seconds}.${tenths}`;
+}
+function startStopwatch(){
+ if(stopwatchInterval)return;
+ stopwatchStart=Date.now();
+ stopwatchInterval=setInterval(updateStopwatch,100);
+}
+function pauseStopwatch(){
+ if(!stopwatchInterval)return;
+ stopwatchElapsed+=Date.now()-stopwatchStart;
+ stopwatchStart=0;clearInterval(stopwatchInterval);stopwatchInterval=null;updateStopwatch();
+}
+function resetStopwatch(){
+ clearInterval(stopwatchInterval);stopwatchInterval=null;
+ stopwatchStart=0;stopwatchElapsed=0;updateStopwatch();
+}
+
+// Contact form opens the user's email application
+document.getElementById("contactForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const name=document.getElementById("contactName").value.trim();
+ const email=document.getElementById("contactEmail").value.trim();
+ const message=document.getElementById("contactMessage").value.trim();
+ const destination="yourname@example.com";
+ if(destination==="yourname@example.com"){
+  document.getElementById("contactStatus").textContent="Please replace the example email address in the website code first.";
+  return;
+ }
+ const subject=encodeURIComponent("Portfolio message from "+name);
+ const body=encodeURIComponent("Name: "+name+"\nEmail: "+email+"\n\n"+message);
+ document.getElementById("contactStatus").textContent="Opening your email application...";
+ window.location.href=`mailto:${destination}?subject=${subject}&body=${body}`;
+});
+
+// Enhanced animated particles + subtle connecting web
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+let particles=[];
+function resizeCanvas(){
+ const dpr=Math.min(window.devicePixelRatio||1,2);
+ canvas.width=window.innerWidth*dpr;
+ canvas.height=window.innerHeight*dpr;
+ canvas.style.width=window.innerWidth+"px";
+ canvas.style.height=window.innerHeight+"px";
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ const palette = ["rgba(0,212,255,.72)","rgba(255,78,205,.62)","rgba(168,85,247,.62)"];
+ particles=Array.from({length:Math.min(85,Math.floor(window.innerWidth/14))},(_,i)=>({
+  x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,
+  vx:(Math.random()-.5)*.55,vy:(Math.random()-.5)*.55,
+  r:Math.random()*2+.6,color:palette[i%palette.length]
+ }));
+}
+function animateParticles(){
+ ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+ for(let i=0;i<particles.length;i++){
+  const p=particles[i];p.x+=p.vx;p.y+=p.vy;
+  if(p.x<0||p.x>window.innerWidth)p.vx*=-1;
+  if(p.y<0||p.y>window.innerHeight)p.vy*=-1;
+  ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+  ctx.fillStyle=p.color;ctx.fill();
+  for(let j=i+1;j<particles.length;j++){
+   const q=particles[j],dx=p.x-q.x,dy=p.y-q.y,dist=Math.sqrt(dx*dx+dy*dy);
+   if(dist<115){
+    ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);
+    ctx.strokeStyle=`rgba(0,212,255,${.14*(1-dist/115)})`;ctx.stroke();
+   }
+  }
+ }
+ requestAnimationFrame(animateParticles);
+}
+window.addEventListener("resize",resizeCanvas);
+resizeCanvas();animateParticles();
+</script>
+</body>
+</html>
